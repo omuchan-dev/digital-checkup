@@ -282,3 +282,20 @@ test('wgsearch: 実データの検索結果の控えから、旧 Python の候�
   assert.deepEqual(res.map((x) => x.candidate), exp.map((x) => x.candidate));
   assert.equal(loadCandidates(ctx).size, exp.filter((x) => x.candidate).length);
 });
+
+test('annotate: winget が上書きを断った物（session.noInstall）には「winget で入れ直す」の代わりに、アンインストールして入れるボタンを出す', () => {
+  const pick = (noInstall) => {
+    const items = structuredClone(SYNTH.items);
+    const rep = structuredClone(SYNTH.rep);
+    if (noInstall) rep.session = { ...(rep.session || {}), noInstall };
+    annotate(items, rep, SYNTH.rules, null, structuredClone(SYNTH.ctx));
+    return items.find((i) => i.name === 'Candidate App 7.1');
+  };
+  const before = pick(null);
+  assert.ok(before.fixes.some((f) => f.id.startsWith('wgi:')), '最初はボタンあり');
+  const after = pick({ 'Cand.CandidateApp': '2026-12-18 01:00' });
+  assert.ok(!(after.fixes || []).some((f) => f.id.startsWith('wgi:')), '断られた後は「winget で入れ直す」なし');
+  const sw = (after.fixes || []).find((f) => f.id === 'wgs:Cand.CandidateApp');
+  assert.ok(sw && sw.kind === 'winget_swap', '代わりに「アンインストールして winget 版を入れる」');
+  assert.match(after.note, /インストールスコープ/);
+});

@@ -165,7 +165,7 @@ function Invoke-DcCmdKind {
     param($State, $Sub)
     $kind = $Sub.kind; $d = $Sub.data; $dry = [bool]$State.Dry
     $notes = New-Object System.Collections.ArrayList
-    $outs = @(); $okAll = $true; $scopeUser = $false
+    $outs = @(); $okAll = $true; $scopeUser = $false; $next = $null
     $msiDone = 0; $msiLeft = 0; $depLeft = 0
     $argvs = @($d.argvs)
     if ($kind -eq 'msi_uninstall') {
@@ -219,7 +219,7 @@ function Invoke-DcCmdKind {
             [void]$notes.Add($(if ($m) { $m } else { (Get-DcT 'rc_plain' $rc) }))
             break
         }
-        if ($global:DcOkRc.ContainsKey([string]$rc) -and -not ($rc -eq -1978335189 -and $kind -eq 'winget_upgrade')) {
+        if ($global:DcOkRc.ContainsKey([string]$rc) -and -not ($rc -eq -1978335189 -and $kind -in @('winget_upgrade', 'winget_install'))) {
             $t = $global:DcOkRc[[string]$rc]
             [void]$notes.Add($(if ($t) { $t } else { Get-DcTailMsg $text }))
         } else {
@@ -230,6 +230,10 @@ function Invoke-DcCmdKind {
             $users = $null
             if ($low -eq 6 -and ($code -shr 16) -eq 0x8A15) { $u = @(Get-DcAppHolders ([string]$d.app)); if ($u.Count -gt 0) { $users = $u } }
             if ($users) { [void]$notes.Add((Get-DcT 'in_use' ($users -join ([string][char]0x3001)))) }
+            elseif ($low -eq 0x2B -and ($code -shr 16) -eq 0x8A15 -and $kind -eq 'winget_install') {
+                [void]$notes.Add((Get-DcT 'wgi_scope'))   # installed outside winget but winget sees it: in-place install refused (e.g. machine -> user scope)
+                if ($d.wgiId) { $State.NoInstall[[string]$d.wgiId] = (Get-Date).ToString('yyyy-MM-dd HH:mm'); $next = [ordered]@{ kind = 'winget_swap'; ref = ('wgs:' + [string]$d.wgiId) } }   # the page asks right away: uninstall + install   # next check: no install button for it
+            }
             elseif ($known) {
                 [void]$notes.Add($known)
                 if ($low -eq 0x8E -and $kind -eq 'winget_upgrade' -and $d.matchId) {
@@ -254,7 +258,9 @@ function Invoke-DcCmdKind {
     $uniq = @($notes | Where-Object { $_ } | Select-Object -Unique)
     $msg = ($uniq -join ' ')
     if (-not $msg) { $msg = if ($okAll) { (Get-DcT 'run_ok') } else { (Get-DcT 'run_fail') } }
-    return @{ ok = $okAll; msg = $msg }
+    $res = @{ ok = $okAll; msg = $msg }
+    if ($next) { $res.next = $next }
+    return $res
 }
 
 # ---------------- launch_uninstall ----------------

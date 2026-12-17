@@ -19,6 +19,7 @@ $global:DcRefRe = @{
     winget_reinstall = '\Awu[0-9]{1,5}\z'
     winget_uninstall = '\Aw[ul][0-9]{1,5}\z'
     winget_install   = '\A(?:ins:[A-Za-z0-9._+\-]{2,101}(?:\+[A-Za-z0-9._+\-]{2,101}){0,5}|wgi:[A-Za-z0-9._+\-]{2,101})\z'
+    winget_swap      = '\Awgs:[A-Za-z0-9._+\-]{2,101}\z'
     wsl_update       = '\Awsl:update\z'
     msi_uninstall    = '\Ak[0-9]{1,6}\z'
     launch_uninstall = '\Ak[0-9]{1,6}\z'

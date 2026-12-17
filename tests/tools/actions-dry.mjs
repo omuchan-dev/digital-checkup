@@ -160,7 +160,7 @@ async function main() {
     const got = p.steps.flatMap((s) => s.cmds);
     let exp = null;
     switch (a.kind) {
-      case 'winget_upgrade': case 'winget_install': case 'winget_reinstall': case 'winget_uninstall': case 'wsl_update':
+      case 'winget_upgrade': case 'winget_install': case 'winget_swap': case 'winget_reinstall': case 'winget_uninstall': case 'wsl_update':
         exp = a.argvs.map(cmdline); break;
       case 'msi_uninstall': exp = a.argvs.map((x) => normSys(cmdline(x))); break;
       case 'reg_remove': exp = a.keys.map((g) => cmdline(regDelete(g))); break;

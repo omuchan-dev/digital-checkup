@@ -237,6 +237,7 @@ export function annotate(items, rep, rules, routerSrc, ctx) {
   const book = new Book();
   book.listRows = listRows || [];
   book.needReinstall = (rep.session && rep.session.needReinstall) || {};
+  const noInstall = (rep.session && rep.session.noInstall) || {};
   let cands;
   try { cands = loadCandidates(ctx || { wgsearch: rep.wgsearch }); } catch (e) { cands = new Map(); }
   let regIndex, tried = new Set(), triedKeys = {};
@@ -352,7 +353,13 @@ export function annotate(items, rep, rules, routerSrc, ctx) {
       if (!r && !registered(name, it.value)) {
         const c = cands.get(pairKey(name, it.value));
         // winget の方が古いときは出さない（入っている物より古い版は MSI が「新しい版がある」で失敗する）
-        if (c && WINGET_ID.test(c.id) && !(it.value && cmpVer(c.ver, it.value) < 0)) {
+        if (c && WINGET_ID.test(c.id) && Object.prototype.hasOwnProperty.call(noInstall, c.id)) {
+          // 押したが winget が上書きを断った（インストールスコープが machine と user で違う等）：アンインストールしてから入れるボタンに替える
+          addNote(it, `winget の ${c.id}（${c.ver}）は、インストールスコープ（machine＝PC 全体／user＝このユーザーだけ）が今の物と違うなどの理由で、上から入れられませんでした。今の物をアンインストールしてから入れ直せます。`);
+          fixes.push(book.add('wgs:' + c.id, 'winget_swap', `アンインストールして winget 版を入れる（${c.ver}）`,
+            `今入っている物を winget でアンインストールしてから、winget で ${c.id}（${c.ver}）を入れます。そのアプリの設定やデータが消えることがあります。`, false,
+            { argvs: [['winget', 'uninstall', '--id', c.id, '--exact', '--silent', '--accept-source-agreements'], installArgv(c.id)], ref: 'wgs:' + c.id }));
+        } else if (c && WINGET_ID.test(c.id) && !(it.value && cmpVer(c.ver, it.value) < 0)) {
           addNote(it, `winget に同じアプリがあります（${c.id}、バージョン ${c.ver}）。入れ直すと、これからは winget で更新できます。`);
           fixes.push(book.add('wgi:' + c.id, 'winget_install', `winget で入れ直す（${c.ver}）`,
             `winget で ${c.id}（${c.ver}）を上から入れます。今のバージョンを残したまま上書きするので、設定はふつう残ります。入れ方が違うと失敗するので、そのときは今の物をアンインストールしてから入れてください。`, false,

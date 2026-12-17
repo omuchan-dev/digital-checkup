@@ -157,6 +157,7 @@ function Get-DcRunJson {
         $steps = @($Run.steps | ForEach-Object { [ordered]@{ id = $_.id; label = $_.label; state = $_.state; msg = $_.msg } })
         $o = [ordered]@{ id = $Run.id; state = $Run.state; label = $Run.label; steps = @($steps); summary = $Run.summary; dry = $Run.dry; recollect = @($Run.recollect) }
         if ($Run.dry) { $o.log = @($Run.log) }
+        if ($Run.ContainsKey('next') -and $Run.next) { $o.next = $Run.next }
         return (ConvertTo-DcJson $o)
     } finally { [System.Threading.Monitor]::Exit($Run) }
 }
@@ -175,7 +176,7 @@ function Invoke-DcRunWorker {
             try { $res = Invoke-DcSubExec $State $sub }
             catch { $res = @{ ok = $false; msg = (ConvertTo-DcScrubbed ($_.Exception.GetType().Name + ': ' + (([string]$_.Exception.Message) -replace '\s+', ' ').Substring(0, [Math]::Min(120, ([string]$_.Exception.Message).Length)))) } }
             [System.Threading.Monitor]::Enter($run)
-            try { $step.state = $(if ($res.ok) { 'done' } else { 'failed' }); $step.msg = [string]$res.msg } finally { [System.Threading.Monitor]::Exit($run) }
+            try { $step.state = $(if ($res.ok) { 'done' } else { 'failed' }); $step.msg = [string]$res.msg; if ($res.next -and -not $run.next) { $run.next = $res.next } } finally { [System.Threading.Monitor]::Exit($run) }
             if (-not $res.ok) { $failed++ }
         }
         [System.Threading.Monitor]::Enter($run)

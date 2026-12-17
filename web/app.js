@@ -451,7 +451,11 @@ function runFix(id,label,desc,kind){
   if(!API||busy)return;
   var k=kind||(specOf(id)||{}).kind||'';
   if(/^open_/.test(k))return openOnly(id,label,k);
-  post('/plan',planBody(id,k)).then(function(plan){
+  runPlan(planBody(id,k),label,k);
+}
+// 実行の結果に next（例：winget が上書きを断った → アンインストールして入れ直す）があれば、続けて確認ダイアログを出す
+function runPlan(body,label,k){
+  post('/plan',body).then(function(plan){
     return planConfirm(plan,label).then(function(c){
       if(!c)return;
       var go=function(){
@@ -460,6 +464,7 @@ function runFix(id,label,desc,kind){
         rpUpdate({state:'running',steps:[]});
         return post('/exec',{planId:plan.planId,backup:!!c.backup}).then(function(r){return pollRun(r.run);}).then(function(run){
           setBusy(false);
+          if(run.next&&run.next.kind&&run.next.ref){rpClose();return runPlan({kind:run.next.kind,ref:run.next.ref,id:run.next.ref},label,run.next.kind);}
           if(k==='launch_uninstall')return;   // 起動するだけ。終わるのはそのアプリの画面なので、ここではチェックし直さない
           return recheck('終わったので、もう一度チェックしています…',run.recollect);
         });

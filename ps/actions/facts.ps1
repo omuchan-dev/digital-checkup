@@ -7,7 +7,7 @@ function Initialize-DcActionState {
     [System.Threading.Monitor]::Enter($State.SyncRoot)
     try {
         if (-not $State.ContainsKey('Log2')) { $State['Log2'] = [System.Collections.ArrayList]::Synchronized((New-Object System.Collections.ArrayList)) }
-        foreach ($k in @('Plans', 'Runs', 'Tried', 'NeedReinstall')) {
+        foreach ($k in @('Plans', 'Runs', 'Tried', 'NeedReinstall', 'NoInstall')) {
             if (-not $State.ContainsKey($k)) { $State[$k] = [hashtable]::Synchronized(@{}) }
         }
         if (-not $State.ContainsKey('RunSeq')) { $State['RunSeq'] = 0 }

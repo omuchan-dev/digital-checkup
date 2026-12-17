@@ -156,6 +156,18 @@ function Resolve-DcSub {
             }
         }
 
+        'winget_swap' {
+            # only after winget refused the in-place install of this id in this session (run.ps1 sets State.NoInstall)
+            $wid = $refs[0].Substring(4)
+            if (-not (Test-DcWgSearchHas $State $wid)) { throw 'unknown-ref' }
+            if (-not $State.ContainsKey('NoInstall') -or -not $State.NoInstall.ContainsKey($wid)) { throw 'not-allowed' }
+            $row = @{ id = $wid; src = 'winget' }
+            $sub.data.argvs = @(@(Get-DcWingetArgv 'uninstall' $row), @(Get-DcWingetArgv 'install' $row))
+            $sub.title = (Get-DcT 'swap_title' $wid)
+            $sub.line = (Get-DcT 'swap_line' $wid)
+            $sub.warn += (Get-DcT 'swap_warn')
+        }
+
         'winget_install' {
             $r = $refs[0]
             $ids = @()
@@ -169,11 +181,18 @@ function Resolve-DcSub {
                 $wid = $r.Substring(4)
                 if (-not (Test-DcWgSearchHas $State $wid)) { throw 'unknown-ref' }   # only ids PowerShell itself got from `winget search`
                 $ids = @($wid)
+                $sub.data.wgiId = $wid   # remembered if winget refuses the in-place install
             }
             if ($ids.Count -lt 1) { throw 'unknown-ref' }
             $sub.data.argvs = @($ids | ForEach-Object { , @(Get-DcWingetArgv 'install' @{ id = $_ }) })
-            $sub.title = (Get-DcT 'install_title' ($ids -join ', '))
-            $sub.line = (Get-DcT 'install_line' ($ids -join ([string][char]0x3001)))
+            if ($sub.data.wgiId) {
+                $sub.title = (Get-DcT 'wgi_title' $sub.data.wgiId)
+                $sub.line = (Get-DcT 'wgi_line' $sub.data.wgiId)
+                $sub.warn += (Get-DcT 'wgi_note')
+            } else {
+                $sub.title = (Get-DcT 'install_title' ($ids -join ', '))
+                $sub.line = (Get-DcT 'install_line' ($ids -join ([string][char]0x3001)))
+            }
         }
 
         'wsl_update' {
