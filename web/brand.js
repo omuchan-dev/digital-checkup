@@ -1,9 +1,9 @@
 // 作者名の表示用。生成ファイル（手で直さない）
 window.BRAND = {
-  "name": "omuchan",
+  "name": "omuchanx",
   "mascot": "オムちゃん",
   "emoji": "🐱",
-  "byline": "🐱 Developed by Omu-Chan",
+  "byline": "🐱 Developed by Omuchan-X",
   "url": ""
 };
 (function () {
