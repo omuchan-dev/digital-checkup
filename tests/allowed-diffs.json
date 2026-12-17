@@ -1,0 +1,4 @@
+{
+  "_help": "許す差。allow の各要素は {id?:正規表現(item の id), cat?:カテゴリ, kind?:key|missing|extra|fixes|order|child-missing|child-extra|id-serial|action, key?:キー名または*, golden?:値, js?:値, reason:理由(必須)}。書いた条件がすべて合う差だけ許可。使われなかった要素は実行時に注意が出る。",
+  "allow": []
+}

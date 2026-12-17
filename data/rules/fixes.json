@@ -1,0 +1,19 @@
+{
+  "_note": "ワンボタンで直すための表。eol_successors=サポート切れの後継（winget の Id）。browsers=ブラウザの行に当てる winget の Id。settings=Windows の設定を開く URI。",
+  "eol_successors": {
+    "nodejs": {"label": "Node.js LTS", "ids": ["OpenJS.NodeJS.LTS"],
+               "note": "入れ終わっても古いバージョンが残るときは、使っているアプリが無ければ消してよい。"},
+    "dotnet": {"major": 10, "label": ".NET 10",
+               "ids": {"sdk": "Microsoft.DotNet.SDK.10", "desktop": "Microsoft.DotNet.DesktopRuntime.10", "runtime": "Microsoft.DotNet.Runtime.10"},
+               "note": "このコンポーネントを使っているアプリが無ければ消しても構いません。"}
+  },
+  "browsers": {
+    "browser-chrome": ["Google.Chrome"],
+    "browser-edge": ["Microsoft.Edge"],
+    "browser-firefox": ["Mozilla.Firefox", "Mozilla.Firefox.ja"]
+  },
+  "settings": {
+    "windows_update": "ms-settings:windowsupdate",
+    "optional_updates": "ms-settings:windowsupdate-optionalupdates"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "ルーターの表。型番を足すだけで判定に使われる。latest_fw=メーカー公開の最新ファーム、latest_fw_date=その公開日、eol=サポート終了日(不明は null)、source=出典URL。",
+  "routers": [
+    {
+      "maker": "BUFFALO",
+      "model": "WSR-1166DHP3",
+      "latest_fw": "1.21",
+      "latest_fw_date": "2024-10-22",
+      "eol": null,
+      "source": "https://www.buffalo.jp/support/download/detail/?dl_contents_id=61684"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# session.ps1 - collector "session": what the fix buttons remember in MEMORY (replaces the old uninstall_tried.json /
+# winget_reinstall.json). facts.session = { tried:[], triedKeys:{ "HKLM:64:<sub>": "yyyy-MM-dd HH:mm" }, needReinstall:{ "<winget id>": "<avail>" } }
+# `tried` (handles) stays empty on purpose: handles are renumbered at every re-collect, key ids are stable.
+param($Ctx)
+$State = $Ctx.State
+$tk = [ordered]@{}
+$nr = [ordered]@{}
+if ($State -and $State.ContainsKey("Tried") -and $State.ContainsKey("NeedReinstall")) {
+    foreach ($k in @(@($State.Tried.Keys) | Sort-Object)) { $tk[[string]$k] = [string]$State.Tried[$k] }
+    foreach ($k in @(@($State.NeedReinstall.Keys) | Sort-Object)) { $nr[[string]$k] = [string]$State.NeedReinstall[$k] }
+}
+[ordered]@{ tried = @(); triedKeys = $tk; needReinstall = $nr }

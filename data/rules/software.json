@@ -1,0 +1,17 @@
+{
+  "_note": "name_regex=入っているアプリの表示名に一致させる(大文字小文字無視)。exclude_regex に一致したら除外。cycle_from=name|version のどちらから cycle を取るか。cycle_regex の最初に一致したグループが endoflife.date の cycle。product は endoflife.date の slug。label は行の名前に使う。",
+  "rules": [
+    {"label": "Python", "name_regex": "^Python \\d", "exclude_regex": "Launcher|Add to Path|Documentation|pip|Tcl|Test suite|Standard Library|Executables|Utility|Development Libraries|Core Interpreter", "product": "python", "cycle_from": "name", "cycle_regex": "^Python (\\d+\\.\\d+)"},
+    {"label": "Node.js", "name_regex": "^Node\\.js", "product": "nodejs", "cycle_from": "version", "cycle_regex": "^(\\d+)"},
+    {"label": "Java (Temurin)", "name_regex": "^(Eclipse )?Temurin|^Eclipse Adoptium", "product": "eclipse-temurin", "cycle_from": "name", "cycle_regex": "(\\d+)\\.\\d+\\.\\d+"},
+    {"label": "Java (Microsoft OpenJDK)", "name_regex": "^Microsoft Build of OpenJDK", "product": "microsoft-build-of-openjdk", "cycle_from": "name", "cycle_regex": "(\\d+)\\.\\d+\\.\\d+"},
+    {"label": "Java (Oracle)", "name_regex": "^Java\\(TM\\)|^Java \\d+ Update|^Java SE|^Oracle JDK|^Java Development Kit", "product": "oracle-jdk", "cycle_from": "version", "cycle_regex": "^(\\d+)"},
+    {"label": ".NET", "name_regex": "^(Microsoft )?(\\.NET (Core )?(Runtime|Desktop Runtime|SDK)|Windows Desktop Runtime)", "product": "dotnet", "cycle_from": "name", "cycle_regex": "(\\d+\\.\\d+)\\.\\d+"},
+    {"label": "Office", "name_regex": "^Microsoft Office .*\\b(2013|2016|2019|2021|2024)\\b", "product": "office", "cycle_from": "name", "cycle_regex": "\\b(2013|2016|2019|2021|2024)\\b"},
+    {"label": "Unity Editor", "name_regex": "^Unity \\d", "product": "unity", "cycle_from": "name", "cycle_regex": "^Unity (\\d+\\.\\d+)"},
+    {"label": "PHP", "name_regex": "^PHP \\d", "product": "php", "cycle_from": "name", "cycle_regex": "^PHP (\\d+\\.\\d+)"},
+    {"label": "PostgreSQL", "name_regex": "^PostgreSQL \\d", "product": "postgresql", "cycle_from": "name", "cycle_regex": "^PostgreSQL (\\d{2,})|^PostgreSQL (\\d+\\.\\d+)"},
+    {"label": "MySQL", "name_regex": "^MySQL Server", "product": "mysql", "cycle_from": "version", "cycle_regex": "^(\\d+\\.\\d+)"},
+    {"label": "Git", "name_regex": "^Git( version)?$|^Git \\d", "product": "git", "cycle_from": "version", "cycle_regex": "^(\\d+\\.\\d+)"}
+  ]
+}

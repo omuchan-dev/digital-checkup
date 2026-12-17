@@ -1,0 +1,80 @@
+{
+  "_note": "JVN の製品名・ベンダー名との照合の別名。キーは入っているアプリの名前/発行元に含まれる文字、値は JVN 側の製品名/ベンダー名。照合は大文字小文字・空白・(x64)・版数・Inc. などを除いて行う。4文字未満の名前では照合しない。",
+  "products": {
+    "Google Chrome": [
+      "Chrome",
+      "Google Chrome"
+    ],
+    "Mozilla Firefox": [
+      "Firefox"
+    ],
+    "Microsoft Edge": [
+      "Edge",
+      "Microsoft Edge"
+    ],
+    "Mozilla Thunderbird": [
+      "Thunderbird"
+    ],
+    "Adobe Acrobat": [
+      "Acrobat",
+      "Acrobat Reader"
+    ],
+    "Adobe Reader": [
+      "Acrobat Reader",
+      "Adobe Reader"
+    ],
+    "Visual Studio Code": [
+      "Visual Studio Code"
+    ],
+    "7-Zip": [
+      "7-Zip"
+    ],
+    "WinRAR": [
+      "WinRAR"
+    ],
+    "VLC media player": [
+      "VLC media player"
+    ],
+    "Zoom": [
+      "Zoom Client for Meetings",
+      "Zoom"
+    ],
+    "Node.js": [
+      "Node.js"
+    ]
+  },
+  "vendors": {
+    "Google": [
+      "Google LLC",
+      "Google"
+    ],
+    "Mozilla": [
+      "Mozilla",
+      "Mozilla Foundation"
+    ],
+    "Microsoft": [
+      "Microsoft",
+      "マイクロソフト"
+    ],
+    "Oracle": [
+      "Oracle",
+      "オラクル"
+    ],
+    "Adobe": [
+      "Adobe",
+      "アドビ"
+    ],
+    "Igor Pavlov": [
+      "7-Zip"
+    ],
+    "VideoLAN": [
+      "VideoLAN"
+    ],
+    "Zoom": [
+      "Zoom Video Communications"
+    ],
+    "AM Crypto": [
+      "IDRIX"
+    ]
+  }
+}

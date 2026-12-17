@@ -1,0 +1,2702 @@
+{
+ "_note": "旧 Python 版の annotate で作った期待値（生成ツールは保守者専用で非同梱）（合成データ。実在の PC 情報なし）",
+ "rules": {
+  "eol_successors": {
+   "nodejs": {
+    "label": "Node.js LTS",
+    "ids": [
+     "OpenJS.NodeJS.LTS"
+    ],
+    "note": "入れ終わっても古いバージョンが残るときは、使っているアプリが無ければ消してよい。"
+   },
+   "dotnet": {
+    "major": 10,
+    "label": ".NET 10",
+    "ids": {
+     "sdk": "Microsoft.DotNet.SDK.10",
+     "desktop": "Microsoft.DotNet.DesktopRuntime.10",
+     "runtime": "Microsoft.DotNet.Runtime.10"
+    },
+    "note": "このコンポーネントを使っているアプリが無ければ消しても構いません。"
+   }
+  },
+  "browsers": {
+   "browser-chrome": [
+    "Google.Chrome"
+   ],
+   "browser-edge": [
+    "Microsoft.Edge",
+    "9NBLGGH4NNS1"
+   ],
+   "browser-firefox": [
+    "Mozilla.Firefox"
+   ]
+  },
+  "settings": {
+   "windows_update": "ms-settings:windowsupdate",
+   "optional_updates": "ms-settings:windowsupdate-optionalupdates"
+  }
+ },
+ "rep": {
+  "uninstall": {
+   "entries": [
+    {
+     "handle": "k1",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "7-Zip",
+     "keyId": "HKLM:64:7-Zip",
+     "values": {
+      "DisplayName": "7-Zip 26.06 (x64)",
+      "DisplayVersion": "26.06",
+      "Publisher": "Igor Pavlov",
+      "UninstallString": "\"C:\\Program Files\\7-Zip\\Uninstall.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Program Files\\7-Zip\\Uninstall.exe",
+      "exeExists": true,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k2",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "Notepad++",
+     "keyId": "HKLM:64:Notepad++",
+     "values": {
+      "DisplayName": "Notepad++ (64-bit x64)",
+      "DisplayVersion": "8.6",
+      "Publisher": "Notepad++ Team",
+      "UninstallString": "\"C:\\Program Files\\Notepad++\\uninstall.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Program Files\\Notepad++\\uninstall.exe",
+      "exeExists": true,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k3",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "LongApp",
+     "keyId": "HKLM:64:LongApp",
+     "values": {
+      "DisplayName": "Very Long Application Name That Truncates",
+      "DisplayVersion": "1.0",
+      "Publisher": "Foo Inc",
+      "UninstallString": "\"C:\\Foo\\unins000.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Foo\\unins000.exe",
+      "exeExists": true,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k4",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "GoneApp",
+     "keyId": "HKLM:64:GoneApp",
+     "values": {
+      "DisplayName": "Gone Uninstaller App",
+      "DisplayVersion": "2.0",
+      "Publisher": "Bar",
+      "UninstallString": "\"D:\\Removed\\unins000.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "D:\\Removed\\unins000.exe",
+      "exeExists": false,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k5",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "NoCmdApp",
+     "keyId": "HKLM:64:NoCmdApp",
+     "values": {
+      "DisplayName": "No Command App",
+      "DisplayVersion": "3.0",
+      "Publisher": "Baz",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    },
+    {
+     "handle": "k6",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "TriedApp",
+     "keyId": "HKLM:64:TriedApp",
+     "values": {
+      "DisplayName": "Tried App",
+      "DisplayVersion": "4.0",
+      "Publisher": "Qux",
+      "UninstallString": "\"C:\\Qux\\unins.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Qux\\unins.exe",
+      "exeExists": true,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k7",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "WslApp",
+     "keyId": "HKLM:64:WslApp",
+     "values": {
+      "DisplayName": "Windows Subsystem for Linux",
+      "DisplayVersion": "2.1.5",
+      "Publisher": "Microsoft",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    },
+    {
+     "handle": "k8",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "JvnPlain",
+     "keyId": "HKLM:64:JvnPlain",
+     "values": {
+      "DisplayName": "Plain Jvn App",
+      "DisplayVersion": "5.0",
+      "Publisher": "Zed",
+      "UninstallString": "\"C:\\Zed\\unins.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Zed\\unins.exe",
+      "exeExists": true,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k9",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "CandApp",
+     "keyId": "HKLM:64:CandApp",
+     "values": {
+      "DisplayName": "Candidate App 7.1",
+      "DisplayVersion": "7.1",
+      "Publisher": "Cand Corp",
+      "UninstallString": "\"C:\\Cand\\unins.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Cand\\unins.exe",
+      "exeExists": true,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k10",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "Latest",
+     "keyId": "HKLM:64:Latest",
+     "values": {
+      "DisplayName": "Latest Registered App",
+      "DisplayVersion": "9.0",
+      "Publisher": "Reg Co",
+      "UninstallString": "\"C:\\Reg\\unins.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Reg\\unins.exe",
+      "exeExists": true,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k11",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "Twice",
+     "keyId": "HKLM:64:Twice",
+     "values": {
+      "DisplayName": "Twice App",
+      "DisplayVersion": "1.0",
+      "Publisher": "Two",
+      "UninstallString": "\"C:\\Two\\unins.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Two\\unins.exe",
+      "exeExists": false,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k12",
+     "hive": "HKLM",
+     "view": 32,
+     "sub": "Twice",
+     "keyId": "HKLM:32:Twice",
+     "values": {
+      "DisplayName": "Twice App",
+      "DisplayVersion": "1.0",
+      "Publisher": "Two",
+      "UninstallString": "\"C:\\Two32\\unins.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Two32\\unins.exe",
+      "exeExists": true,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k13",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "Twice2",
+     "keyId": "HKLM:64:Twice2",
+     "values": {
+      "DisplayName": "Twice App",
+      "DisplayVersion": "2.0",
+      "Publisher": "Two",
+      "UninstallString": "\"C:\\Two\\unins.exe\"",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": "C:\\Two\\unins.exe",
+      "exeExists": false,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": true
+     }
+    },
+    {
+     "handle": "k14",
+     "hive": "HKCU",
+     "view": 0,
+     "sub": "Node18",
+     "keyId": "HKCU:0:Node18",
+     "values": {
+      "DisplayName": "Node.js",
+      "DisplayVersion": "18.19.0",
+      "Publisher": "Node.js Foundation",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": 1,
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    },
+    {
+     "handle": "k15",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "Node16",
+     "keyId": "HKLM:64:Node16",
+     "values": {
+      "DisplayName": "Node.js",
+      "DisplayVersion": "16.20.0",
+      "Publisher": "Node.js Foundation",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    },
+    {
+     "handle": "k16",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "{11111111-1111-1111-1111-111111111111}",
+     "keyId": "HKLM:64:{11111111-1111-1111-1111-111111111111}",
+     "values": {
+      "DisplayName": ".NET Runtime - 6.0.1 (x64)",
+      "DisplayVersion": "6.0.1",
+      "Publisher": "Microsoft",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": 1,
+      "WindowsInstaller": 1,
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    },
+    {
+     "handle": "k17",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "{22222222-2222-2222-2222-222222222222}",
+     "keyId": "HKLM:64:{22222222-2222-2222-2222-222222222222}",
+     "values": {
+      "DisplayName": "Microsoft Windows Desktop Runtime - 6.0.2 (x64)",
+      "DisplayVersion": "6.0.2",
+      "Publisher": "Microsoft",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": 1,
+      "WindowsInstaller": 1,
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    },
+    {
+     "handle": "k18",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "{33333333-3333-3333-3333-333333333333}",
+     "keyId": "HKLM:64:{33333333-3333-3333-3333-333333333333}",
+     "values": {
+      "DisplayName": ".NET SDK 6.0.3 (x64)",
+      "DisplayVersion": "6.0.3",
+      "Publisher": "Microsoft",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": 1,
+      "WindowsInstaller": 1,
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    },
+    {
+     "handle": "k19",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "Dn7",
+     "keyId": "HKLM:64:Dn7",
+     "values": {
+      "DisplayName": "Microsoft .NET Runtime - 7.0.1 (x64)",
+      "DisplayVersion": "7.0.1",
+      "Publisher": "Microsoft",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": "",
+      "WindowsInstaller": "",
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    },
+    {
+     "handle": "k20",
+     "hive": "HKLM",
+     "view": 64,
+     "sub": "{44444444-4444-4444-4444-444444444444}",
+     "keyId": "HKLM:64:{44444444-4444-4444-4444-444444444444}",
+     "values": {
+      "DisplayName": ".NET Runtime - 7.0.2 (x64)",
+      "DisplayVersion": "7.0.2",
+      "Publisher": "Microsoft",
+      "UninstallString": "",
+      "QuietUninstallString": "",
+      "InstallLocation": "",
+      "DisplayIcon": "",
+      "SystemComponent": 1,
+      "WindowsInstaller": 1,
+      "ModifyPath": "",
+      "ParentKeyName": "",
+      "ReleaseType": "",
+      "InstallDate": ""
+     },
+     "bpk": "",
+     "pdn": "",
+     "fs": {
+      "exe": null,
+      "exeExists": null,
+      "loc": "",
+      "locExists": null,
+      "icon": "",
+      "iconExists": null,
+      "driveOk": null
+     }
+    }
+   ],
+   "dependencies": {
+    "deps": {},
+    "prov": {}
+   },
+   "dependents": {
+    "{11111111-1111-1111-1111-111111111111}": [
+     "VS.{AEF703B8-D2CC-4343-915C-F54A30B90937}"
+    ],
+    "{22222222-2222-2222-2222-222222222222}": [],
+    "{33333333-3333-3333-3333-333333333333}": [
+     "VS.{ABC}",
+     "other"
+    ],
+    "{44444444-4444-4444-4444-444444444444}": []
+   },
+   "vsProductCodes": [
+    "{11111111-1111-1111-1111-111111111111}"
+   ]
+  },
+  "winget": {
+   "upgradeRaw": "名前                           ID                       バージョン 利用可能 ソース\n-------------------------------------------------------------------------------\n7-Zip 26.06 (x64)              7zip.7zip                26.06      26.07    winget\nNotepad++ (64-bit x64)         Notepad++.Notepad++      8.6        8.7      winget\nVery Long Application Name Tha… Foo.LongApp             1.0        1.1      winget\nGoogle Chrome                  Google.Chrome            100.0      101.0    winget\nMicrosoft Edge                 9NBLGGH4NNS1             < 99.0     100.0    msstore\n.NET Runtime - 6.0.1 (x64)     Microsoft.DotNet.Runtime.6 6.0.1    6.0.36   winget\n2 アップグレードを利用できます。\n",
+   "listRaw": "Name                   Id                     Version      Available Source\n---------------------------------------------------------------------------\n7-Zip 26.06 (x64)      7zip.7zip              26.06                  winget\nNotepad++ (64-bit x64) Notepad++.Notepad++    8.6          8.7       winget\nLatest Registered App  Reg.Latest             9.0                    winget\nTwice App              Two.Twice              1.0                    winget\nTwice App              Two.Twice              2.0                    winget\nGoogle Chrome          Google.Chrome          100.0                  winget\nUnregistered Thing     ARP\\Machine\\X64\\Thing 1.0\n"
+  },
+  "session": {
+   "tried": [
+    "k6"
+   ],
+   "needReinstall": {
+    "Notepad++.Notepad++": "8.7"
+   },
+   "triedKeys": {
+    "HKLM:64:TriedApp": "2026-01-01 00:00"
+   }
+  },
+  "software": {
+   "items": [
+    {
+     "name": "7-Zip 26.06 (x64)",
+     "version": "26.06",
+     "publisher": "Igor Pavlov",
+     "installDate": ""
+    },
+    {
+     "name": "Notepad++ (64-bit x64)",
+     "version": "8.6",
+     "publisher": "Notepad++ Team",
+     "installDate": ""
+    },
+    {
+     "name": "Very Long Application Name That Truncates",
+     "version": "1.0",
+     "publisher": "Foo Inc",
+     "installDate": ""
+    },
+    {
+     "name": "Gone Uninstaller App",
+     "version": "2.0",
+     "publisher": "Bar",
+     "installDate": ""
+    },
+    {
+     "name": "No Command App",
+     "version": "3.0",
+     "publisher": "Baz",
+     "installDate": ""
+    },
+    {
+     "name": "Tried App",
+     "version": "4.0",
+     "publisher": "Qux",
+     "installDate": ""
+    },
+    {
+     "name": "Windows Subsystem for Linux",
+     "version": "2.1.5",
+     "publisher": "Microsoft",
+     "installDate": ""
+    },
+    {
+     "name": "Plain Jvn App",
+     "version": "5.0",
+     "publisher": "Zed",
+     "installDate": ""
+    },
+    {
+     "name": "Candidate App 7.1",
+     "version": "7.1",
+     "publisher": "Cand Corp",
+     "installDate": ""
+    },
+    {
+     "name": "Latest Registered App",
+     "version": "9.0",
+     "publisher": "Reg Co",
+     "installDate": ""
+    },
+    {
+     "name": "Twice App",
+     "version": "1.0",
+     "publisher": "Two",
+     "installDate": ""
+    },
+    {
+     "name": "Twice App",
+     "version": "2.0",
+     "publisher": "Two",
+     "installDate": ""
+    },
+    {
+     "name": "Node.js",
+     "version": "18.19.0",
+     "publisher": "Node.js Foundation",
+     "installDate": ""
+    },
+    {
+     "name": "Node.js",
+     "version": "16.20.0",
+     "publisher": "Node.js Foundation",
+     "installDate": ""
+    },
+    {
+     "name": ".NET Runtime - 6.0.1 (x64)",
+     "version": "6.0.1",
+     "publisher": "Microsoft",
+     "installDate": ""
+    },
+    {
+     "name": "Microsoft Windows Desktop Runtime - 6.0.2 (x64)",
+     "version": "6.0.2",
+     "publisher": "Microsoft",
+     "installDate": ""
+    },
+    {
+     "name": ".NET SDK 6.0.3 (x64)",
+     "version": "6.0.3",
+     "publisher": "Microsoft",
+     "installDate": ""
+    },
+    {
+     "name": "Microsoft .NET Runtime - 7.0.1 (x64)",
+     "version": "7.0.1",
+     "publisher": "Microsoft",
+     "installDate": ""
+    },
+    {
+     "name": ".NET Runtime - 7.0.2 (x64)",
+     "version": "7.0.2",
+     "publisher": "Microsoft",
+     "installDate": ""
+    }
+   ]
+  },
+  "router": {
+   "gateway": "192.168.1.1"
+  }
+ },
+ "ctx": {
+  "wgsearch": {
+   "results": [
+    {
+     "name": "Candidate App 7.1",
+     "version": "7.1",
+     "publisher": "Cand Corp",
+     "query": "Candidate App",
+     "candidate": {
+      "strength": "強",
+      "name": "Candidate App",
+      "id": "Cand.CandidateApp",
+      "ver": "7.3",
+      "match": "",
+      "src": "winget"
+     },
+     "searched": true
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "os",
+   "group": "OS",
+   "name": "OS",
+   "value": "Windows 10",
+   "status": "warn",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  },
+  {
+   "id": "router",
+   "group": "ルーター",
+   "name": "Router",
+   "value": "x",
+   "status": "bad",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  },
+  {
+   "id": "browser-chrome",
+   "group": "ブラウザ",
+   "name": "Chrome",
+   "value": "Chrome 100",
+   "status": "warn",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  },
+  {
+   "id": "browser-edge",
+   "group": "ブラウザ",
+   "name": "Edge",
+   "value": "Edge 99",
+   "status": "bad",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  },
+  {
+   "id": "browser-firefox",
+   "group": "ブラウザ",
+   "name": "Firefox",
+   "value": "Firefox 1",
+   "status": "warn",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  },
+  {
+   "id": "soft-dotnet-6.0",
+   "group": "アプリ",
+   "name": ".NET 6.0",
+   "value": "6.0.1",
+   "status": "bad",
+   "note": "サポートが終了しています。",
+   "eol": null,
+   "howto": "新しいバージョンへ更新するか、入れ替えを検討してください。",
+   "sample": false,
+   "sw": true,
+   "children": [
+    {
+     "name": ".NET Runtime - 6.0.1 (x64)",
+     "value": "6.0.1",
+     "status": "unknown",
+     "note": ""
+    },
+    {
+     "name": "Unknown Kid",
+     "value": "1.0",
+     "status": "unknown",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "soft-dotnet-7.0",
+   "group": "アプリ",
+   "name": ".NET 7.0",
+   "value": "7.0.1",
+   "status": "bad",
+   "note": "x",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true,
+   "children": [
+    {
+     "name": "Latest Registered App",
+     "value": "9.0",
+     "status": "unknown",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "soft-dotnet-8.0",
+   "group": "アプリ",
+   "name": ".NET 8.0",
+   "value": "8.0.1",
+   "status": "warn",
+   "note": "x",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true,
+   "children": []
+  },
+  {
+   "id": "soft-nodejs-18",
+   "group": "アプリ",
+   "name": "Node.js 18",
+   "value": "18.19.0",
+   "status": "bad",
+   "note": "x",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true,
+   "children": []
+  },
+  {
+   "id": "soft-nodejs-16",
+   "group": "アプリ",
+   "name": "Node.js 16",
+   "value": "16.20.0",
+   "status": "bad",
+   "note": "x",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true,
+   "children": []
+  },
+  {
+   "id": "soft-python-3.9",
+   "group": "アプリ",
+   "name": "Python 3.9",
+   "value": "3.9.1",
+   "status": "bad",
+   "note": "x",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true,
+   "children": []
+  },
+  {
+   "id": "soft-unity-2019.4",
+   "group": "アプリ",
+   "name": "Unity 2019.4",
+   "value": "2019.4",
+   "status": "ok",
+   "note": "x",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true,
+   "children": []
+  },
+  {
+   "id": "jvn-sw-wsl-1",
+   "group": "アプリ",
+   "name": "Windows Subsystem for Linux",
+   "value": "2.1.5",
+   "status": "bad",
+   "note": "n",
+   "eol": null,
+   "howto": "提供元（メーカー）のサイトから最新版に更新してください。",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "jvn-sw-7zip-2",
+   "group": "アプリ",
+   "name": "7-Zip 26.06 (x64)",
+   "value": "26.06",
+   "status": "bad",
+   "note": "n",
+   "eol": null,
+   "howto": "提供元（メーカー）のサイトから最新版に更新してください。",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "jvn-sw-plain-3",
+   "group": "アプリ",
+   "name": "Plain Jvn App",
+   "value": "5.0",
+   "status": "warn",
+   "note": "n",
+   "eol": null,
+   "howto": "提供元（メーカー）のサイトから最新版に更新してください。",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "jvn-sw-gone-4",
+   "group": "アプリ",
+   "name": "Gone Uninstaller App",
+   "value": "2.0",
+   "status": "warn",
+   "note": "n",
+   "eol": null,
+   "howto": "提供元（メーカー）のサイトから最新版に更新してください。",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "jvn-sw-latest-5",
+   "group": "アプリ",
+   "name": "Latest Registered App",
+   "value": "9.0",
+   "status": "warn",
+   "note": "n",
+   "eol": null,
+   "howto": "提供元（メーカー）のサイトから最新版に更新してください。",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-1",
+   "group": "アプリ",
+   "name": "Notepad++ (64-bit x64)",
+   "value": "8.6",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-2",
+   "group": "アプリ",
+   "name": "Very Long Application Name That Truncates",
+   "value": "1.0",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-3",
+   "group": "アプリ",
+   "name": "Gone Uninstaller App",
+   "value": "2.0",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-4",
+   "group": "アプリ",
+   "name": "No Command App",
+   "value": "3.0",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-5",
+   "group": "アプリ",
+   "name": "Tried App",
+   "value": "4.0",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-6",
+   "group": "アプリ",
+   "name": "Candidate App 7.1",
+   "value": "7.1",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-7",
+   "group": "アプリ",
+   "name": "Latest Registered App",
+   "value": "9.0",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-8",
+   "group": "アプリ",
+   "name": "Twice App",
+   "value": "1.0",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-9",
+   "group": "アプリ",
+   "name": "Twice App",
+   "value": "2.0",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-10",
+   "group": "アプリ",
+   "name": "Node.js",
+   "value": "18.19.0",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "sw-11",
+   "group": "アプリ",
+   "name": "Nothing Known",
+   "value": "-",
+   "status": "unknown",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false,
+   "sw": true
+  },
+  {
+   "id": "dev-all",
+   "group": "周辺機器",
+   "name": "all",
+   "value": "",
+   "status": "warn",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  },
+  {
+   "id": "dev-x",
+   "group": "周辺機器",
+   "name": "Dev X",
+   "value": "",
+   "status": "bad",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  },
+  {
+   "id": "jvn-dev-1",
+   "group": "周辺機器",
+   "name": "Dev",
+   "value": "",
+   "status": "warn",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  },
+  {
+   "id": "jvn-lan-1",
+   "group": "他の機器",
+   "name": "Lan",
+   "value": "",
+   "status": "warn",
+   "note": "",
+   "eol": null,
+   "howto": "",
+   "sample": false
+  }
+ ],
+ "expected": {
+  "items": [
+   {
+    "id": "os",
+    "group": "OS",
+    "name": "OS",
+    "value": "Windows 10",
+    "status": "warn",
+    "note": "",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "fixes": [
+     {
+      "id": "set:windowsupdate",
+      "kind": "open_settings",
+      "label": "Windows Update を開く",
+      "desc": "設定の Windows Update を開きます。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "router",
+    "group": "ルーター",
+    "name": "Router",
+    "value": "x",
+    "status": "bad",
+    "note": "",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "fixes": [
+     {
+      "id": "url:router-admin",
+      "kind": "open_url",
+      "label": "管理画面を開く",
+      "desc": "ルーターの管理画面を既定のブラウザで開きます（ログインはこのツールでは行いません）。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "browser-chrome",
+    "group": "ブラウザ",
+    "name": "Chrome",
+    "value": "Chrome 100",
+    "status": "warn",
+    "note": "",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "fixes": [
+     {
+      "id": "upg:Google.Chrome",
+      "kind": "winget_upgrade",
+      "label": "更新する（100.0 → 101.0）",
+      "desc": "winget で Google.Chrome を更新します（100.0 → 101.0）。",
+      "bulk": true
+     }
+    ]
+   },
+   {
+    "id": "browser-edge",
+    "group": "ブラウザ",
+    "name": "Edge",
+    "value": "Edge 99",
+    "status": "bad",
+    "note": "",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "fixes": [
+     {
+      "id": "upg:9NBLGGH4NNS1",
+      "kind": "winget_upgrade",
+      "label": "更新する（99.0 → 100.0）",
+      "desc": "winget で 9NBLGGH4NNS1 を更新します（99.0 → 100.0）。",
+      "bulk": true
+     }
+    ]
+   },
+   {
+    "id": "browser-firefox",
+    "group": "ブラウザ",
+    "name": "Firefox",
+    "value": "Firefox 1",
+    "status": "warn",
+    "note": "winget の更新一覧に出ていません。設定のバージョン情報から更新してください。",
+    "eol": null,
+    "howto": "",
+    "sample": false
+   },
+   {
+    "id": "soft-dotnet-6.0",
+    "group": "アプリ",
+    "name": ".NET 6.0",
+    "value": "6.0.1",
+    "status": "bad",
+    "note": "サポートが終了しています。\nこのコンポーネントを使っているアプリが無ければ消しても構いません。\nVisual Studio が使っているコンポーネントです。Visual Studio Installer の「変更」→「個別のコンポーネント」で .NET Core 6.0 のチェックを外すと消せます。",
+    "eol": null,
+    "howto": "新しいバージョンへ更新するか、入れ替えを検討してください。",
+    "sample": false,
+    "sw": true,
+    "children": [
+     {
+      "name": ".NET Runtime - 6.0.1 (x64)",
+      "value": "6.0.1",
+      "status": "warn",
+      "note": "新しいバージョン 6.0.36 があります。",
+      "fixes": [
+       {
+        "id": "upg:Microsoft.DotNet.Runtime.6",
+        "kind": "winget_upgrade",
+        "label": "更新する",
+        "desc": "winget で Microsoft.DotNet.Runtime.6 を更新します（6.0.1 → 6.0.36）。",
+        "bulk": true
+       }
+      ]
+     },
+     {
+      "name": "Unknown Kid",
+      "value": "1.0",
+      "status": "unknown",
+      "note": ""
+     }
+    ],
+    "fixes": [
+     {
+      "id": "ins:Microsoft.DotNet.Runtime.10+Microsoft.DotNet.SDK.10",
+      "kind": "winget_install",
+      "label": "新しいバージョン（.NET 10）を入れる",
+      "desc": "winget で Microsoft.DotNet.Runtime.10、Microsoft.DotNet.SDK.10 を入れます。古いバージョンは消えません。",
+      "bulk": false
+     },
+     {
+      "id": "msix:dotnet-6.0",
+      "kind": "msi_uninstall",
+      "label": "古い .NET 6.0 のコンポーネントを消す（2件）",
+      "desc": "「インストールされているアプリ」に出ない .NET 6.0 のコンポーネントを、Windows のアンインストーラー（msiexec）で消します。6.0 を使っているアプリは起動しなくなります。\n・.NET SDK 6.0.3 (x64)\n・Microsoft Windows Desktop Runtime - 6.0.2 (x64)",
+      "bulk": false
+     },
+     {
+      "id": "tool:vsinstaller",
+      "kind": "open_tool",
+      "label": "Visual Studio Installer を開く",
+      "desc": "Visual Studio が使っているコンポーネントです（1件）。Visual Studio Installer で、入っている Visual Studio の「変更」→「個別のコンポーネント」を開き、.NET Core 6.0 のチェックを外して「変更」を押すと消えます。",
+      "bulk": false
+     }
+    ],
+    "winget": true
+   },
+   {
+    "id": "soft-dotnet-7.0",
+    "group": "アプリ",
+    "name": ".NET 7.0",
+    "value": "7.0.1",
+    "status": "bad",
+    "note": "x\nこのコンポーネントを使っているアプリが無ければ消しても構いません。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "children": [
+     {
+      "name": "Latest Registered App",
+      "value": "9.0",
+      "status": "ok",
+      "note": ""
+     }
+    ],
+    "fixes": [
+     {
+      "id": "ins:Microsoft.DotNet.Runtime.10",
+      "kind": "winget_install",
+      "label": "新しいバージョン（.NET 10）を入れる",
+      "desc": "winget で Microsoft.DotNet.Runtime.10 を入れます。古いバージョンは消えません。",
+      "bulk": false
+     }
+    ],
+    "winget": true
+   },
+   {
+    "id": "soft-dotnet-8.0",
+    "group": "アプリ",
+    "name": ".NET 8.0",
+    "value": "8.0.1",
+    "status": "warn",
+    "note": "x\nこのコンポーネントを使っているアプリが無ければ消しても構いません。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "children": [],
+    "fixes": [
+     {
+      "id": "ins:Microsoft.DotNet.Runtime.10",
+      "kind": "winget_install",
+      "label": "新しいバージョン（.NET 10）を入れる",
+      "desc": "winget で Microsoft.DotNet.Runtime.10 を入れます。古いバージョンは消えません。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "soft-nodejs-18",
+    "group": "アプリ",
+    "name": "Node.js 18",
+    "value": "18.19.0",
+    "status": "bad",
+    "note": "x\n入れ終わっても古いバージョンが残るときは、使っているアプリが無ければ消してよい。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "children": [],
+    "fixes": [
+     {
+      "id": "ins:OpenJS.NodeJS.LTS",
+      "kind": "winget_install",
+      "label": "新しいバージョン（Node.js LTS）を入れる",
+      "desc": "winget で OpenJS.NodeJS.LTS を入れます。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "soft-nodejs-16",
+    "group": "アプリ",
+    "name": "Node.js 16",
+    "value": "16.20.0",
+    "status": "bad",
+    "note": "x\n新しいバージョンは入っています。入れ終わっても古いバージョンが残るときは、使っているアプリが無ければ消してよい。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "children": []
+   },
+   {
+    "id": "soft-python-3.9",
+    "group": "アプリ",
+    "name": "Python 3.9",
+    "value": "3.9.1",
+    "status": "bad",
+    "note": "x\nwinget に後継の入れ方を登録していないので、提供元のサイトで新しいバージョンを入れてください。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "children": []
+   },
+   {
+    "id": "soft-unity-2019.4",
+    "group": "アプリ",
+    "name": "Unity 2019.4",
+    "value": "2019.4",
+    "status": "ok",
+    "note": "x",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "children": []
+   },
+   {
+    "id": "jvn-sw-wsl-1",
+    "group": "アプリ",
+    "name": "Windows Subsystem for Linux",
+    "value": "2.1.5",
+    "status": "bad",
+    "note": "n",
+    "eol": null,
+    "howto": "提供元（メーカー）のサイトから最新版に更新してください。",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "wsl:update",
+      "kind": "wsl_update",
+      "label": "WSL を更新する",
+      "desc": "wsl --update を実行します。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "jvn-sw-7zip-2",
+    "group": "アプリ",
+    "name": "7-Zip 26.06 (x64)",
+    "value": "26.06",
+    "status": "bad",
+    "note": "n\n\n新しいバージョン 26.07 があります。",
+    "eol": null,
+    "howto": "「更新する」で最新版にできます。",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "upg:7zip.7zip",
+      "kind": "winget_upgrade",
+      "label": "更新する（26.06 → 26.07）",
+      "desc": "winget で 7zip.7zip を更新します（26.06 → 26.07）。",
+      "bulk": true
+     },
+     {
+      "id": "wgu:7zip.7zip",
+      "kind": "winget_uninstall",
+      "label": "アンインストール",
+      "desc": "winget で「7-Zip 26.06 (x64)」（7zip.7zip）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+      "bulk": false
+     }
+    ],
+    "winget": true
+   },
+   {
+    "id": "jvn-sw-plain-3",
+    "group": "アプリ",
+    "name": "Plain Jvn App",
+    "value": "5.0",
+    "status": "warn",
+    "note": "n",
+    "eol": null,
+    "howto": "winget では更新できません。提供元サイトで最新版が手にはいるかご確認ください。",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "uns:2",
+      "kind": "launch_uninstall",
+      "label": "アンインストール",
+      "desc": "「Plain Jvn App」のアンインストーラーを起動します。画面の案内に従ってください。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "jvn-sw-gone-4",
+    "group": "アプリ",
+    "name": "Gone Uninstaller App",
+    "value": "2.0",
+    "status": "warn",
+    "note": "n\nアンインストーラーが見つかりません。",
+    "eol": null,
+    "howto": "winget では更新できません。提供元サイトで最新版が手にはいるかご確認ください。",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "unreg:3",
+      "kind": "reg_remove",
+      "label": "一覧から消す",
+      "desc": "「Gone Uninstaller App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "jvn-sw-latest-5",
+    "group": "アプリ",
+    "name": "Latest Registered App",
+    "value": "9.0",
+    "status": "warn",
+    "note": "n",
+    "eol": null,
+    "howto": "winget上では既に最新ですが、提供元サイトで最新版が手にはいるかご確認ください。",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "wgu:Reg.Latest",
+      "kind": "winget_uninstall",
+      "label": "アンインストール",
+      "desc": "winget で「Latest Registered App」（Reg.Latest）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+      "bulk": false
+     }
+    ],
+    "winget": true
+   },
+   {
+    "id": "sw-1",
+    "group": "アプリ",
+    "name": "Notepad++ (64-bit x64)",
+    "value": "8.6",
+    "status": "unknown",
+    "note": "新しいバージョン 8.7 があります。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "upg:Notepad++.Notepad++",
+      "kind": "winget_upgrade",
+      "label": "更新する",
+      "desc": "winget で Notepad++.Notepad++ を更新します（8.6 → 8.7）。",
+      "bulk": true
+     },
+     {
+      "id": "rei:Notepad++.Notepad++",
+      "kind": "winget_reinstall",
+      "label": "入れ直す（8.6 → 8.7）",
+      "desc": "winget で Notepad++.Notepad++ をアンインストールしてから、新しいバージョンを入れます。途中で失敗すると、アプリが消えたままになることがあります。",
+      "bulk": false
+     },
+     {
+      "id": "wgu:Notepad++.Notepad++",
+      "kind": "winget_uninstall",
+      "label": "アンインストール",
+      "desc": "winget で「Notepad++ (64-bit x64)」（Notepad++.Notepad++）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+      "bulk": false
+     }
+    ],
+    "winget": true
+   },
+   {
+    "id": "sw-2",
+    "group": "アプリ",
+    "name": "Very Long Application Name That Truncates",
+    "value": "1.0",
+    "status": "unknown",
+    "note": "",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "uns:6",
+      "kind": "launch_uninstall",
+      "label": "アンインストール",
+      "desc": "「Very Long Application Name That Truncates」のアンインストーラーを起動します。画面の案内に従ってください。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "sw-3",
+    "group": "アプリ",
+    "name": "Gone Uninstaller App",
+    "value": "2.0",
+    "status": "unknown",
+    "note": "アンインストーラーが見つかりません。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "unreg:7",
+      "kind": "reg_remove",
+      "label": "一覧から消す",
+      "desc": "「Gone Uninstaller App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "sw-4",
+    "group": "アプリ",
+    "name": "No Command App",
+    "value": "3.0",
+    "status": "unknown",
+    "note": "アンインストールの命令が登録されていないので、「インストールされているアプリ」からも消せません。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "unreg:8",
+      "kind": "reg_remove",
+      "label": "一覧から消す",
+      "desc": "「No Command App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "sw-5",
+    "group": "アプリ",
+    "name": "Tried App",
+    "value": "4.0",
+    "status": "unknown",
+    "note": "アンインストールしても一覧に残っています。エラーで消せなかったときは「一覧から消す」を使ってください。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "uns:9",
+      "kind": "launch_uninstall",
+      "label": "アンインストール",
+      "desc": "「Tried App」のアンインストーラーを起動します。画面の案内に従ってください。",
+      "bulk": false
+     },
+     {
+      "id": "unreg:9",
+      "kind": "reg_remove",
+      "label": "一覧から消す",
+      "desc": "「Tried App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "sw-6",
+    "group": "アプリ",
+    "name": "Candidate App 7.1",
+    "value": "7.1",
+    "status": "unknown",
+    "note": "winget に同じアプリがあります（Cand.CandidateApp、バージョン 7.3）。入れ直すと、これからは winget で更新できます。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "wgi:Cand.CandidateApp",
+      "kind": "winget_install",
+      "label": "winget で入れ直す（7.3）",
+      "desc": "winget で Cand.CandidateApp（7.3）を上から入れます。今のバージョンを残したまま上書きするので、設定はふつう残ります。入れ方が違うと失敗するので、そのときは今の物をアンインストールしてから入れてください。",
+      "bulk": false
+     },
+     {
+      "id": "uns:10",
+      "kind": "launch_uninstall",
+      "label": "アンインストール",
+      "desc": "「Candidate App 7.1」のアンインストーラーを起動します。画面の案内に従ってください。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "sw-7",
+    "group": "アプリ",
+    "name": "Latest Registered App",
+    "value": "9.0",
+    "status": "unknown",
+    "note": "winget では最新。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "wgu:Reg.Latest",
+      "kind": "winget_uninstall",
+      "label": "アンインストール",
+      "desc": "winget で「Latest Registered App」（Reg.Latest）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+      "bulk": false
+     }
+    ],
+    "winget": true
+   },
+   {
+    "id": "sw-8",
+    "group": "アプリ",
+    "name": "Twice App",
+    "value": "1.0",
+    "status": "unknown",
+    "note": "winget では最新。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "wgu:Two.Twice:1.0",
+      "kind": "winget_uninstall",
+      "label": "アンインストール",
+      "desc": "winget で「Twice App」（Two.Twice）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+      "bulk": false
+     }
+    ],
+    "winget": true
+   },
+   {
+    "id": "sw-9",
+    "group": "アプリ",
+    "name": "Twice App",
+    "value": "2.0",
+    "status": "unknown",
+    "note": "アンインストーラーが見つかりません。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "unreg:13",
+      "kind": "reg_remove",
+      "label": "一覧から消す",
+      "desc": "「Twice App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+      "bulk": false
+     }
+    ],
+    "winget": true
+   },
+   {
+    "id": "sw-10",
+    "group": "アプリ",
+    "name": "Node.js",
+    "value": "18.19.0",
+    "status": "unknown",
+    "note": "アンインストールの命令が登録されていないので、「インストールされているアプリ」からも消せません。",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true,
+    "fixes": [
+     {
+      "id": "unreg:14",
+      "kind": "reg_remove",
+      "label": "一覧から消す",
+      "desc": "「Node.js」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "sw-11",
+    "group": "アプリ",
+    "name": "Nothing Known",
+    "value": "-",
+    "status": "unknown",
+    "note": "",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "sw": true
+   },
+   {
+    "id": "dev-all",
+    "group": "周辺機器",
+    "name": "all",
+    "value": "",
+    "status": "warn",
+    "note": "",
+    "eol": null,
+    "howto": "",
+    "sample": false,
+    "fixes": [
+     {
+      "id": "set:optional",
+      "kind": "open_settings",
+      "label": "オプションの更新を開く",
+      "desc": "設定の Windows Update のオプションの更新（ドライバ）を開きます。",
+      "bulk": false
+     }
+    ]
+   },
+   {
+    "id": "dev-x",
+    "group": "周辺機器",
+    "name": "Dev X",
+    "value": "",
+    "status": "bad",
+    "note": "自動では直せません（接続やドライバの確認が必要）。",
+    "eol": null,
+    "howto": "",
+    "sample": false
+   },
+   {
+    "id": "jvn-dev-1",
+    "group": "周辺機器",
+    "name": "Dev",
+    "value": "",
+    "status": "warn",
+    "note": "winget の対象ではないので、機器のメーカーのサイトで確認してください。",
+    "eol": null,
+    "howto": "",
+    "sample": false
+   },
+   {
+    "id": "jvn-lan-1",
+    "group": "他の機器",
+    "name": "Lan",
+    "value": "",
+    "status": "warn",
+    "note": "winget の対象ではないので、機器のメーカーのサイトで確認してください。",
+    "eol": null,
+    "howto": "",
+    "sample": false
+   }
+  ],
+  "actions": {
+   "set:windowsupdate": {
+    "kind": "open_settings",
+    "label": "Windows Update を開く",
+    "desc": "設定の Windows Update を開きます。",
+    "bulk": false,
+    "uri": "ms-settings:windowsupdate"
+   },
+   "url:router-admin": {
+    "kind": "open_url",
+    "label": "管理画面を開く",
+    "desc": "ルーターの管理画面を既定のブラウザで開きます（ログインはこのツールでは行いません）。",
+    "bulk": false,
+    "url": "http://192.168.1.1/"
+   },
+   "upg:Google.Chrome": {
+    "kind": "winget_upgrade",
+    "label": "更新する（100.0 → 101.0）",
+    "desc": "winget で Google.Chrome を更新します（100.0 → 101.0）。",
+    "bulk": true,
+    "argvs": [
+     [
+      "winget",
+      "upgrade",
+      "--id",
+      "Google.Chrome",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ],
+    "match_id": "Google.Chrome",
+    "avail": "101.0",
+    "app": "Google Chrome",
+    "title": "Google Chrome（100.0 → 101.0）"
+   },
+   "upg:9NBLGGH4NNS1": {
+    "kind": "winget_upgrade",
+    "label": "更新する（99.0 → 100.0）",
+    "desc": "winget で 9NBLGGH4NNS1 を更新します（99.0 → 100.0）。",
+    "bulk": true,
+    "argvs": [
+     [
+      "winget",
+      "upgrade",
+      "--id",
+      "9NBLGGH4NNS1",
+      "--exact",
+      "--source",
+      "msstore",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ],
+    "match_id": "9NBLGGH4NNS1",
+    "avail": "100.0",
+    "app": "Microsoft Edge",
+    "title": "Microsoft Edge（99.0 → 100.0）"
+   },
+   "ins:Microsoft.DotNet.Runtime.10+Microsoft.DotNet.SDK.10": {
+    "kind": "winget_install",
+    "label": "新しいバージョン（.NET 10）を入れる",
+    "desc": "winget で Microsoft.DotNet.Runtime.10、Microsoft.DotNet.SDK.10 を入れます。古いバージョンは消えません。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "install",
+      "--id",
+      "Microsoft.DotNet.Runtime.10",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ],
+     [
+      "winget",
+      "install",
+      "--id",
+      "Microsoft.DotNet.SDK.10",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ]
+   },
+   "msix:dotnet-6.0": {
+    "kind": "msi_uninstall",
+    "label": "古い .NET 6.0 のコンポーネントを消す（2件）",
+    "desc": "「インストールされているアプリ」に出ない .NET 6.0 のコンポーネントを、Windows のアンインストーラー（msiexec）で消します。6.0 を使っているアプリは起動しなくなります。\n・.NET SDK 6.0.3 (x64)\n・Microsoft Windows Desktop Runtime - 6.0.2 (x64)",
+    "bulk": false,
+    "argvs": [
+     [
+      "C:\\Windows\\System32\\msiexec.exe",
+      "/x",
+      "{33333333-3333-3333-3333-333333333333}",
+      "IGNOREDEPENDENCIES=ALL",
+      "/passive",
+      "/norestart"
+     ],
+     [
+      "C:\\Windows\\System32\\msiexec.exe",
+      "/x",
+      "{22222222-2222-2222-2222-222222222222}",
+      "/passive",
+      "/norestart"
+     ]
+    ],
+    "title": ".NET 6.0 のコンポーネント"
+   },
+   "tool:vsinstaller": {
+    "kind": "open_tool",
+    "label": "Visual Studio Installer を開く",
+    "desc": "Visual Studio が使っているコンポーネントです（1件）。Visual Studio Installer で、入っている Visual Studio の「変更」→「個別のコンポーネント」を開き、.NET Core 6.0 のチェックを外して「変更」を押すと消えます。",
+    "bulk": false,
+    "tool": "vsinstaller"
+   },
+   "upg:Microsoft.DotNet.Runtime.6": {
+    "kind": "winget_upgrade",
+    "label": "更新する",
+    "desc": "winget で Microsoft.DotNet.Runtime.6 を更新します（6.0.1 → 6.0.36）。",
+    "bulk": true,
+    "argvs": [
+     [
+      "winget",
+      "upgrade",
+      "--id",
+      "Microsoft.DotNet.Runtime.6",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ],
+    "match_id": "Microsoft.DotNet.Runtime.6",
+    "avail": "6.0.36",
+    "app": ".NET Runtime - 6.0.1 (x64)",
+    "title": ".NET Runtime - 6.0.1 (x64)（6.0.1 → 6.0.36）"
+   },
+   "ins:Microsoft.DotNet.Runtime.10": {
+    "kind": "winget_install",
+    "label": "新しいバージョン（.NET 10）を入れる",
+    "desc": "winget で Microsoft.DotNet.Runtime.10 を入れます。古いバージョンは消えません。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "install",
+      "--id",
+      "Microsoft.DotNet.Runtime.10",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ]
+   },
+   "ins:OpenJS.NodeJS.LTS": {
+    "kind": "winget_install",
+    "label": "新しいバージョン（Node.js LTS）を入れる",
+    "desc": "winget で OpenJS.NodeJS.LTS を入れます。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "install",
+      "--id",
+      "OpenJS.NodeJS.LTS",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ]
+   },
+   "wsl:update": {
+    "kind": "wsl_update",
+    "label": "WSL を更新する",
+    "desc": "wsl --update を実行します。",
+    "bulk": false,
+    "argvs": [
+     [
+      "wsl",
+      "--update"
+     ]
+    ]
+   },
+   "upg:7zip.7zip": {
+    "kind": "winget_upgrade",
+    "label": "更新する（26.06 → 26.07）",
+    "desc": "winget で 7zip.7zip を更新します（26.06 → 26.07）。",
+    "bulk": true,
+    "argvs": [
+     [
+      "winget",
+      "upgrade",
+      "--id",
+      "7zip.7zip",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ],
+    "match_id": "7zip.7zip",
+    "avail": "26.07",
+    "app": "7-Zip 26.06 (x64)",
+    "title": "7-Zip 26.06 (x64)（26.06 → 26.07）"
+   },
+   "wgu:7zip.7zip": {
+    "kind": "winget_uninstall",
+    "label": "アンインストール",
+    "desc": "winget で「7-Zip 26.06 (x64)」（7zip.7zip）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "uninstall",
+      "--id",
+      "7zip.7zip",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements"
+     ]
+    ],
+    "match_id": "7zip.7zip",
+    "app": "7-Zip 26.06 (x64)",
+    "title": "7-Zip 26.06 (x64)（アンインストール）",
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "7-Zip",
+      "name": "7-Zip 26.06 (x64)",
+      "version": "26.06",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "uns:2": {
+    "kind": "launch_uninstall",
+    "label": "アンインストール",
+    "desc": "「Plain Jvn App」のアンインストーラーを起動します。画面の案内に従ってください。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "JvnPlain",
+      "name": "Plain Jvn App",
+      "version": "5.0",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "unreg:3": {
+    "kind": "reg_remove",
+    "label": "一覧から消す",
+    "desc": "「Gone Uninstaller App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "GoneApp",
+      "name": "Gone Uninstaller App",
+      "version": "2.0",
+      "cmd": true,
+      "gone": true
+     }
+    ]
+   },
+   "wgu:Reg.Latest": {
+    "kind": "winget_uninstall",
+    "label": "アンインストール",
+    "desc": "winget で「Latest Registered App」（Reg.Latest）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "uninstall",
+      "--id",
+      "Reg.Latest",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements"
+     ]
+    ],
+    "match_id": "Reg.Latest",
+    "app": "Latest Registered App",
+    "title": "Latest Registered App（アンインストール）",
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "Latest",
+      "name": "Latest Registered App",
+      "version": "9.0",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "upg:Notepad++.Notepad++": {
+    "kind": "winget_upgrade",
+    "label": "更新する",
+    "desc": "winget で Notepad++.Notepad++ を更新します（8.6 → 8.7）。",
+    "bulk": true,
+    "argvs": [
+     [
+      "winget",
+      "upgrade",
+      "--id",
+      "Notepad++.Notepad++",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ],
+    "match_id": "Notepad++.Notepad++",
+    "avail": "8.7",
+    "app": "Notepad++ (64-bit x64)",
+    "title": "Notepad++ (64-bit x64)（8.6 → 8.7）"
+   },
+   "rei:Notepad++.Notepad++": {
+    "kind": "winget_reinstall",
+    "label": "入れ直す（8.6 → 8.7）",
+    "desc": "winget で Notepad++.Notepad++ をアンインストールしてから、新しいバージョンを入れます。途中で失敗すると、アプリが消えたままになることがあります。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "uninstall",
+      "--id",
+      "Notepad++.Notepad++",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements"
+     ],
+     [
+      "winget",
+      "install",
+      "--id",
+      "Notepad++.Notepad++",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ],
+    "title": "Notepad++ (64-bit x64)（入れ直し 8.6 → 8.7）"
+   },
+   "wgu:Notepad++.Notepad++": {
+    "kind": "winget_uninstall",
+    "label": "アンインストール",
+    "desc": "winget で「Notepad++ (64-bit x64)」（Notepad++.Notepad++）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "uninstall",
+      "--id",
+      "Notepad++.Notepad++",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements"
+     ]
+    ],
+    "match_id": "Notepad++.Notepad++",
+    "app": "Notepad++ (64-bit x64)",
+    "title": "Notepad++ (64-bit x64)（アンインストール）",
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "Notepad++",
+      "name": "Notepad++ (64-bit x64)",
+      "version": "8.6",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "uns:6": {
+    "kind": "launch_uninstall",
+    "label": "アンインストール",
+    "desc": "「Very Long Application Name That Truncates」のアンインストーラーを起動します。画面の案内に従ってください。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "LongApp",
+      "name": "Very Long Application Name That Truncates",
+      "version": "1.0",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "unreg:7": {
+    "kind": "reg_remove",
+    "label": "一覧から消す",
+    "desc": "「Gone Uninstaller App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "GoneApp",
+      "name": "Gone Uninstaller App",
+      "version": "2.0",
+      "cmd": true,
+      "gone": true
+     }
+    ]
+   },
+   "unreg:8": {
+    "kind": "reg_remove",
+    "label": "一覧から消す",
+    "desc": "「No Command App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "NoCmdApp",
+      "name": "No Command App",
+      "version": "3.0",
+      "cmd": false,
+      "gone": false
+     }
+    ]
+   },
+   "uns:9": {
+    "kind": "launch_uninstall",
+    "label": "アンインストール",
+    "desc": "「Tried App」のアンインストーラーを起動します。画面の案内に従ってください。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "TriedApp",
+      "name": "Tried App",
+      "version": "4.0",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "unreg:9": {
+    "kind": "reg_remove",
+    "label": "一覧から消す",
+    "desc": "「Tried App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "TriedApp",
+      "name": "Tried App",
+      "version": "4.0",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "wgi:Cand.CandidateApp": {
+    "kind": "winget_install",
+    "label": "winget で入れ直す（7.3）",
+    "desc": "winget で Cand.CandidateApp（7.3）を上から入れます。今のバージョンを残したまま上書きするので、設定はふつう残ります。入れ方が違うと失敗するので、そのときは今の物をアンインストールしてから入れてください。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "install",
+      "--id",
+      "Cand.CandidateApp",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--accept-package-agreements"
+     ]
+    ],
+    "match_id": "Cand.CandidateApp",
+    "avail": "7.3",
+    "app": "Candidate App 7.1",
+    "title": "Candidate App 7.1（winget で入れ直し）"
+   },
+   "uns:10": {
+    "kind": "launch_uninstall",
+    "label": "アンインストール",
+    "desc": "「Candidate App 7.1」のアンインストーラーを起動します。画面の案内に従ってください。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "CandApp",
+      "name": "Candidate App 7.1",
+      "version": "7.1",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "wgu:Two.Twice:1.0": {
+    "kind": "winget_uninstall",
+    "label": "アンインストール",
+    "desc": "winget で「Twice App」（Two.Twice）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "uninstall",
+      "--id",
+      "Two.Twice",
+      "--exact",
+      "--version",
+      "1.0",
+      "--silent",
+      "--accept-source-agreements"
+     ]
+    ],
+    "match_id": "Two.Twice",
+    "app": "Twice App",
+    "title": "Twice App（アンインストール）",
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "Twice",
+      "name": "Twice App",
+      "version": "1.0",
+      "cmd": true,
+      "gone": true
+     },
+     {
+      "hive": "HKLM",
+      "view": 32,
+      "sub": "Twice",
+      "name": "Twice App",
+      "version": "1.0",
+      "cmd": true,
+      "gone": false
+     }
+    ]
+   },
+   "wgu:Two.Twice:2.0": {
+    "kind": "winget_uninstall",
+    "label": "アンインストール",
+    "desc": "winget で「Twice App」（Two.Twice）をアンインストールします。設定やデータが残るかどうかはアプリによります。",
+    "bulk": false,
+    "argvs": [
+     [
+      "winget",
+      "uninstall",
+      "--id",
+      "Two.Twice",
+      "--exact",
+      "--version",
+      "2.0",
+      "--silent",
+      "--accept-source-agreements"
+     ]
+    ],
+    "match_id": "Two.Twice",
+    "app": "Twice App",
+    "title": "Twice App（アンインストール）",
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "Twice2",
+      "name": "Twice App",
+      "version": "2.0",
+      "cmd": true,
+      "gone": true
+     }
+    ]
+   },
+   "unreg:13": {
+    "kind": "reg_remove",
+    "label": "一覧から消す",
+    "desc": "「Twice App」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKLM",
+      "view": 64,
+      "sub": "Twice2",
+      "name": "Twice App",
+      "version": "2.0",
+      "cmd": true,
+      "gone": true
+     }
+    ]
+   },
+   "unreg:14": {
+    "kind": "reg_remove",
+    "label": "一覧から消す",
+    "desc": "「Node.js」を「インストールされているアプリ」の一覧から消します。登録だけを消すので、ファイルは残ります。先にバックアップ（.reg）を作ります（ダブルクリックで戻せます）。",
+    "bulk": false,
+    "keys": [
+     {
+      "hive": "HKCU",
+      "view": 0,
+      "sub": "Node18",
+      "name": "Node.js",
+      "version": "18.19.0",
+      "cmd": false,
+      "gone": false
+     }
+    ]
+   },
+   "set:optional": {
+    "kind": "open_settings",
+    "label": "オプションの更新を開く",
+    "desc": "設定の Windows Update のオプションの更新（ドライバ）を開きます。",
+    "bulk": false,
+    "uri": "ms-settings:windowsupdate-optionalupdates"
+   }
+  },
+  "stats": {
+   "wingetRows": 6,
+   "wingetMatched": 5,
+   "wingetOk": true,
+   "wingetListRows": 6,
+   "wingetListOk": true,
+   "wingetRegistered": 8,
+   "wingetUnmatched": [
+    "Foo.LongApp"
+   ]
+  },
+  "upgradeRows": [
+   {
+    "name": "7-Zip 26.06 (x64)",
+    "id": "7zip.7zip",
+    "ver": "26.06",
+    "avail": "26.07",
+    "src": "winget"
+   },
+   {
+    "name": "Notepad++ (64-bit x64)",
+    "id": "Notepad++.Notepad++",
+    "ver": "8.6",
+    "avail": "8.7",
+    "src": "winget"
+   },
+   {
+    "name": "Very Long Application Name Tha…",
+    "id": "Foo.LongApp",
+    "ver": "1.0",
+    "avail": "1.1",
+    "src": "winget"
+   },
+   {
+    "name": "Google Chrome",
+    "id": "Google.Chrome",
+    "ver": "100.0",
+    "avail": "101.0",
+    "src": "winget"
+   },
+   {
+    "name": "Microsoft Edge",
+    "id": "9NBLGGH4NNS1",
+    "ver": "< 99.0",
+    "avail": "100.0",
+    "src": "msstore"
+   },
+   {
+    "name": ".NET Runtime - 6.0.1 (x64)",
+    "id": "Microsoft.DotNet.Runtime.6",
+    "ver": "6.0.1",
+    "avail": "6.0.36",
+    "src": "winget"
+   }
+  ],
+  "listRows": [
+   {
+    "name": "7-Zip 26.06 (x64)",
+    "id": "7zip.7zip",
+    "ver": "26.06",
+    "avail": "",
+    "src": "winget"
+   },
+   {
+    "name": "Notepad++ (64-bit x64)",
+    "id": "Notepad++.Notepad++",
+    "ver": "8.6",
+    "avail": "8.7",
+    "src": "winget"
+   },
+   {
+    "name": "Latest Registered App",
+    "id": "Reg.Latest",
+    "ver": "9.0",
+    "avail": "",
+    "src": "winget"
+   },
+   {
+    "name": "Twice App",
+    "id": "Two.Twice",
+    "ver": "1.0",
+    "avail": "",
+    "src": "winget"
+   },
+   {
+    "name": "Twice App",
+    "id": "Two.Twice",
+    "ver": "2.0",
+    "avail": "",
+    "src": "winget"
+   },
+   {
+    "name": "Google Chrome",
+    "id": "Google.Chrome",
+    "ver": "100.0",
+    "avail": "",
+    "src": "winget"
+   }
+  ]
+ }
+}
