@@ -152,7 +152,7 @@ function Test-DcPrivateIp {
 }
 
 # MAC / IP scrub (scrub one string)
-$global:DcMacRe = New-Object System.Text.RegularExpressions.Regex('\b[0-9a-fA-F]{2}(?:[-:][0-9a-fA-F]{2}){5}\b')
+$global:DcMacRe = New-Object System.Text.RegularExpressions.Regex('\b(?<![0-9a-fA-F][-:])[0-9a-fA-F]{2}(?:[-:][0-9a-fA-F]{2}){5}(?![-:][0-9a-fA-F])\b')
 $global:DcIpRe = New-Object System.Text.RegularExpressions.Regex('(?<![\d.])(?:(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}(?:\.\d{1,3})?)(?!\.?\d)|\b192\.168\.')
 function ConvertTo-DcScrubbed {
     param([string]$Text)

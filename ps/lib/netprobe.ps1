@@ -135,7 +135,7 @@ function Get-DcOui {
 }
 
 # ---------- scrub (scrub strings) ----------
-$script:DcMacRe = [regex]'\b[0-9a-fA-F]{2}(?:[-:][0-9a-fA-F]{2}){5}\b'
+$script:DcMacRe = [regex]'\b(?<![0-9a-fA-F][-:])[0-9a-fA-F]{2}(?:[-:][0-9a-fA-F]{2}){5}(?![-:][0-9a-fA-F])\b'
 $script:DcIpRe = [regex]'(?<![\d.])(?:(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|169\.254)\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}(?:\.\d{1,3})?)(?!\.?\d)|\b192\.168\.'
 function Remove-DcAddr {
     param($S)

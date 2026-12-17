@@ -3,7 +3,7 @@
 // ★ページに渡すのは publicActions(actions) の結果だけ：{id, kind, label, desc, bulk, ref}。argv やレジストリのキーはページに出さない。
 //   ref = PS が事実に付けたハンドル（winget の行 wu<n>/wl<n>、Uninstall の登録 k<n>）か、固定の名前（set:… / tool:… / url:… / ins:… / wsl:update）。
 //   reg_remove / ghost_remove / msi_uninstall など複数のキーを対象にするものは ref が配列。
-import { pyLower, pairKey } from './common.js';
+import { pyLower, pairKey, cmpVer } from './common.js';
 import { WINGET_ID, Matcher, parseWinget, parseWingetList, pyStrip, pyRstrip, pyRe, truthy } from './winget.js';
 import { loadCandidates } from './wgsearch.js';
 import { index as ghostIndex, uninstallEntries } from './ghost.js';
@@ -351,7 +351,8 @@ export function annotate(items, rep, rules, routerSrc, ctx) {
       const f = r ? book.upgrade(r, true, true) : null;
       if (!r && !registered(name, it.value)) {
         const c = cands.get(pairKey(name, it.value));
-        if (c && WINGET_ID.test(c.id)) {
+        // winget の方が古いときは出さない（入っている物より古い版は MSI が「新しい版がある」で失敗する）
+        if (c && WINGET_ID.test(c.id) && !(it.value && cmpVer(c.ver, it.value) < 0)) {
           addNote(it, `winget に同じアプリがあります（${c.id}、バージョン ${c.ver}）。入れ直すと、これからは winget で更新できます。`);
           fixes.push(book.add('wgi:' + c.id, 'winget_install', `winget で入れ直す（${c.ver}）`,
             `winget で ${c.id}（${c.ver}）を上から入れます。今のバージョンを残したまま上書きするので、設定はふつう残ります。入れ方が違うと失敗するので、そのときは今の物をアンインストールしてから入れてください。`, false,
