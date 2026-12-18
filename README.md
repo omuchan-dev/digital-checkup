@@ -1,6 +1,8 @@
 # 🩺 デジタル健康診断
 
-Windows PC と家のネットワークの「健康状態」を調べて、A〜D で判定するツールです。
+Windows PC と家のネットワークの「健康状態」を調べて、A〜D で判定する無料のセキュリティ診断ツールです。
+
+> **English:** A free, no-install security checkup for Windows 10/11 PCs and home networks. It checks OS/app end-of-life, known vulnerabilities (JVN), antivirus, firewall, open ports, root certificates, the router and LAN devices, then grades the PC from A to D. Runs locally with PowerShell and a browser; results are never saved or sent. UI is in Japanese.
 
 - インストール不要。Windows に入っている PowerShell とブラウザだけで動きます
 - 診断結果は保存も送信もしません
@@ -17,6 +19,14 @@ Windows PC と家のネットワークの「健康状態」を調べて、A〜D 
 | ネットワーク | ルーター、LAN につながっている機器、Bluetooth 機器 |
 
 直すボタン（更新・アンインストール・設定を開く など）は、押したときだけ、確認ダイアログを出してから動きます。
+
+## こんなときに
+
+- Windows 10 のサポート終了が近くて、自分の PC が大丈夫か知りたい
+- 古いままのアプリや、脆弱性のあるソフトが入っていないか確かめたい
+- ウイルス対策・ファイアウォールが本当に有効か見たい
+- 家の Wi-Fi ルーターや LAN に、知らない機器がつながっていないか見たい
+- 家族や実家のパソコンをまとめて点検したい
 
 ## 使い方
 
@@ -68,6 +78,18 @@ web/             画面と判定（ブラウザの JavaScript）
 data/rules/      判定ルール
 tests/           テスト（開発用。Node.js が必要）
 ```
+
+## よくある質問
+
+**Q. 無料ですか？** はい。MIT ライセンスで、誰でも無料で使えます。
+
+**Q. インストールは要りますか？** 要りません。ZIP を展開して `start.cmd` を実行するだけです。終わったらフォルダごと消せます。
+
+**Q. 診断結果はどこかに送られますか？** 送りません。結果は PC のメモリの中だけにあり、ページを閉じると消えます。
+
+**Q. ウイルス対策ソフトの代わりになりますか？** なりません。ウイルスを探すのではなく、更新漏れや設定の穴など「狙われやすい状態」を見つけるツールです。
+
+**Q. Mac やスマホで使えますか？** 使えません。Windows 10 / 11 専用です。
 
 ## ライセンス
 
