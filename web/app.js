@@ -575,6 +575,14 @@ function buildRow(i,idx,openSet,closedSet){
   if(i.note)detail.appendChild(el('p',null,i.note));
   if(i.howto)detail.appendChild(el('p','how',i.howto));
   if(i.fixes&&i.fixes.length)detail.appendChild(fixButtons(i.fixes,srchName(i)));
+  var pl=window.PROMO&&window.PROMO.linkFor(i);
+  if(pl){
+    var pr=el('p','promo');pr.appendChild(el('span','badge','PR'));
+    var pa=el('a',null,pl.label);pa.href=pl.url;pa.target='_blank';pa.rel='noopener noreferrer sponsored';
+    pr.appendChild(pa);
+    var px=el('button','promo-x','×');px.type='button';px.title='閉じる';px.addEventListener('click',function(){pr.remove();});
+    pr.appendChild(px);detail.appendChild(pr);
+  }
   if(i.children&&i.children.length){
     var ul=el('ul','kids');
     i.children.forEach(function(c){
