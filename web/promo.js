@@ -4,7 +4,7 @@
 //   判定（bad / warn / ok）は promo.js を見ない。リンクは判定の後に付くだけ。
 window.PROMO = {
   config: {
-    affiliateId: '',
+    affiliateId: '5b2accbf.5aefe5a7.5b2accc0.fd4ceb41',
     enabled: true
   },
   keywords: {
