@@ -22,10 +22,23 @@ function Get-Short([string]$m) {
     if ($s.Length -gt 160) { $s = $s.Substring(0, 160) }
     return $s
 }
+# Progress log for the page ("sec|<part>|<call>|done|<ms>"): names and times only, never values.
+$LogState = $null
+if ($Ctx -and $Ctx.State) { $LogState = $Ctx.State }
+$curPart = ''
+function Write-SecLog([string]$msg) {
+    if ($null -eq $script:LogState) { return }
+    if ($Ctx.JobId -ne $script:LogState.JobId) { return }   # abandoned after a timeout: do not write into a later job's log
+    try { Add-DcLine $script:LogState ('sec|' + $msg) } catch { }
+}
 function Run-Part([string]$name, [scriptblock]$sb) {
     $t0 = $script:swAll.ElapsedMilliseconds
-    try { $script:sec[$name] = & $sb } catch { $script:errs[$name] = (Get-Short $_.Exception.Message) }
+    $script:curPart = $name
+    Write-SecLog ($name + '|start')
+    $res = 'done'
+    try { $script:sec[$name] = & $sb } catch { $script:errs[$name] = (Get-Short $_.Exception.Message); $res = $(if ($_.Exception.Message -eq 'timeout') { 'timeout' } else { 'failed' }) }
     $script:tm[$name] = [int]($script:swAll.ElapsedMilliseconds - $t0)
+    Write-SecLog ($name + '|' + $res + '|' + $script:tm[$name])
 }
 function D($d) {
     if ($d) { try { return ([datetime]$d).ToString('yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture) } catch { return $null } }
@@ -86,11 +99,16 @@ function Get-NetshText([string[]]$a) {
     $psi.FileName = Join-Path $env:windir 'System32\netsh.exe'
     $psi.Arguments = (@($a | ForEach-Object { ConvertTo-DcArgument ([string]$_) }) -join ' ')
     $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
+    $label = 'netsh ' + (@($a | Where-Object { $_ -notlike 'name=*' }) -join ' ')   # the Wi-Fi name is not logged
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    Write-SecLog ($script:curPart + '|' + $label + '|wait')
     $p = [System.Diagnostics.Process]::Start($psi)
     $ms = New-Object System.IO.MemoryStream
     $t = $p.StandardOutput.BaseStream.CopyToAsync($ms)
     $e = $p.StandardError.ReadToEndAsync()
-    if (-not $p.WaitForExit(20000)) { try { $p.Kill() } catch { } }
+    $res = 'done'
+    if (-not $p.WaitForExit(20000)) { try { $p.Kill() } catch { }; $res = 'timeout' }
+    Write-SecLog ($script:curPart + '|' + $label + '|' + $res + '|' + [int]$sw.ElapsedMilliseconds)
     [void]$t.Wait(3000)
     $bytes = $ms.ToArray()
     # netsh writes UTF-8 when the system code page is UTF-8, otherwise the OEM code page: try strict UTF-8 first
@@ -100,25 +118,43 @@ function Get-NetshText([string[]]$a) {
     return ($txt -replace "\r\n", "`n")
 }
 # ---- slow CIM calls run in background runspaces while the other parts proceed ----
-function Start-Bg([string]$code) {
+function Start-Bg([string]$code, $arg = $null) {
     $ps = [powershell]::Create()
-    [void]$ps.AddScript('$ErrorActionPreference = "Stop"; ' + $code)
-    return [pscustomobject]@{ PS = $ps; Async = $ps.BeginInvoke() }
+    # the call times itself, so a result picked up late is not logged as slow
+    $body = '$ErrorActionPreference = "Stop"; $dcSw = [Diagnostics.Stopwatch]::StartNew(); try { ' + $code + "`n" + ' } finally { $global:dcMs = [int]$dcSw.ElapsedMilliseconds }'
+    if ($null -ne $arg) { [void]$ps.AddScript('param($a) ' + $body).AddArgument($arg) }
+    else { [void]$ps.AddScript($body) }
+    # short name for the log: the cmdlet (+ CIM class), never arguments
+    $label = 'call'
+    $m = [regex]::Match($code, '\b[A-Z][a-z]+-[A-Z][A-Za-z]+\b'); if ($m.Success) { $label = $m.Value }
+    $c = [regex]::Match($code, '(?:-ClassName|Get-CimInstance)\s+(\w+)'); if ($c.Success -and $c.Groups[1].Value -ne 'Get') { $label += ' ' + $c.Groups[1].Value }
+    return [pscustomobject]@{ PS = $ps; Async = $ps.BeginInvoke(); Label = $label; Sw = [Diagnostics.Stopwatch]::StartNew() }
 }
 # A WMI / Defender / SMB call can hang forever on some PCs (broken WMI repository, a third-party
 # antivirus, ...). Every such call runs in its own runspace and is waited for at most $capMs, and all
 # waits share one budget so the whole collector ends well inside the server's 180 s limit.
 # On timeout the runspace is abandoned with BeginStop (Stop/Dispose would block on the hung call).
 $BgBudgetMs = 120000
+function Get-BgMs($h) {
+    try { $v = $h.PS.Runspace.SessionStateProxy.GetVariable('dcMs'); if ($null -ne $v) { return [int]$v } } catch { }
+    return [int]$h.Sw.ElapsedMilliseconds
+}
 function Wait-Bg($h, [int]$capMs = 30000) {
     $left = $script:BgBudgetMs - [int]$script:swAll.ElapsedMilliseconds
     $ms = [Math]::Max(1000, [Math]::Min($capMs, $left))
+    Write-SecLog ($script:curPart + '|' + $h.Label + '|wait')
     if (-not $h.Async.AsyncWaitHandle.WaitOne($ms)) {
         try { [void]$h.PS.BeginStop($null, $null) } catch { }
+        Write-SecLog ($script:curPart + '|' + $h.Label + '|timeout|' + [int]$h.Sw.ElapsedMilliseconds)
         throw 'timeout'
     }
-    try { return , @($h.PS.EndInvoke($h.Async)) }
+    try {
+        $out = , @($h.PS.EndInvoke($h.Async))
+        Write-SecLog ($script:curPart + '|' + $h.Label + '|done|' + (Get-BgMs $h))
+        return $out
+    }
     catch {
+        Write-SecLog ($script:curPart + '|' + $h.Label + '|error|' + (Get-BgMs $h))
         # EndInvoke wraps the cmdlet's error twice; keep the cmdlet's own message
         $e = $_.Exception
         while ($e -is [System.Management.Automation.MethodInvocationException] -and $e.InnerException) { $e = $e.InnerException }
@@ -130,7 +166,7 @@ function Wait-Bg($h, [int]$capMs = 30000) {
 # Emits the results one by one, like calling the cmdlet directly. The type data that turns raw CIM
 # values into names (Enabled -> 'True', NetworkCategory -> 'Private', ...) lives only in the runspace
 # that loaded the module, so such properties are converted inside $code, not by the caller.
-function Invoke-Bg([string]$code, [int]$capMs = 30000) { $a = Wait-Bg (Start-Bg $code) $capMs; foreach ($x in $a) { $x } }
+function Invoke-Bg([string]$code, [int]$capMs = 30000, $arg = $null) { $a = Wait-Bg (Start-Bg $code $arg) $capMs; foreach ($x in $a) { $x } }
 $bgBl = Start-Bg '$b = Get-BitLockerVolume -MountPoint $env:SystemDrive; @([string]$b.VolumeStatus, [string]$b.ProtectionStatus)'
 $bgTpm = Start-Bg 'Get-CimInstance -Namespace root\cimv2\Security\MicrosoftTpm -ClassName Win32_Tpm | Select-Object -First 1 | ForEach-Object { [string]$_.SpecVersion }'
 $bgHot = Start-Bg '$h = Get-HotFix | Where-Object { $_.InstalledOn } | Sort-Object InstalledOn -Descending | Select-Object -First 1; if ($h) { ([datetime]$h.InstalledOn).ToString("yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture) } else { "" }'
@@ -550,7 +586,7 @@ function Get-DnsLabel([string]$s) {
 }
 Run-Part 'dns' {
     $out = @()
-    foreach ($a in @(Get-DnsClientServerAddress | Where-Object { $_.ServerAddresses.Count -gt 0 })) {
+    foreach ($a in @(Invoke-Bg 'Get-DnsClientServerAddress | Where-Object { $_.ServerAddresses.Count -gt 0 } | ForEach-Object { [pscustomobject]@{ InterfaceAlias = [string]$_.InterfaceAlias; ServerAddresses = @($_.ServerAddresses | ForEach-Object { [string]$_ }) } }')) {
         $sv = @($a.ServerAddresses | Where-Object { $l = ([string]$_).ToLowerInvariant(); -not ($l.StartsWith('fec0:') -or $l.StartsWith('fe80:') -or $l.StartsWith('::')) })
         if ($sv.Count -gt 0) {
             $labels = @()
@@ -680,8 +716,15 @@ Run-Part 'autostart' {
         if ($e['exe'] -and $RiskyRe.IsMatch($e['exe']) -and (Test-Path -LiteralPath $e['exe'] -ErrorAction SilentlyContinue)) { $e['risky'] = $true; $risky[$e['exe']] = $true }
     }
     $sig = @{}
-    foreach ($p in @(Ord-Sort @($risky.Keys) | Select-Object -First 40)) {
-        try { $sig[$p] = [string](Get-AuthenticodeSignature -LiteralPath $p).Status } catch { $sig[$p] = 'Error' }
+    # signature checks can wait on CryptSvc / revocation lookups: one time-limited run for all files
+    $sorted = Ord-Sort @($risky.Keys)   # returns the array as one object
+    $paths = [string[]]@($sorted | Select-Object -First 40)
+    if ($paths.Count) {
+        try {
+            foreach ($x in @(Invoke-Bg 'foreach ($p in $a) { $st = ''Error''; try { $st = [string](Get-AuthenticodeSignature -LiteralPath $p).Status } catch { }; [pscustomobject]@{ P = $p; S = $st } }' 60000 (, $paths))) {
+                $sig[[string]$x.P] = [string]$x.S
+            }
+        } catch { $script:errs['sig'] = (Get-Short $_.Exception.Message) }   # not checked: shown as unknown, not as bad
     }
     $out = @()
     foreach ($e in $entries) {

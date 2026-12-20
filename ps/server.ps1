@@ -30,7 +30,7 @@
 #     that environment variable is "1" (used by TEST-ONLY collectors).
 #   * Never write user data to disk. Keep .ps1 ASCII-only (or UTF-8 with BOM); Japanese text lives in web/.
 #   * Response of POST /api/collect (and GET /api/facts):
-#       {"today":"..","admin":bool,"parts":{name:{ok,ms}},"errors":{name:msg},"facts":{name:<object>}}
+#       {"today":"..","admin":bool,"parts":{name:{ok,ms}},"errors":{name:msg},"facts":{name:<object>},"lines":[{t,msg}]}
 # ------------------------------------------------------------------------------------------
 
 [CmdletBinding()]

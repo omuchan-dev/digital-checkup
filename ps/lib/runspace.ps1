@@ -137,7 +137,8 @@ function Invoke-DcCollect {
                 ',"admin":' + $(if ($State.IsAdmin) { 'true' } else { 'false' }) +
                 ',"parts":' + (ConvertTo-DcJson $parts) +
                 ',"errors":' + (ConvertTo-DcJson $errors) +
-                ',"facts":' + (Join-DcJsonObject $facts) + '}'
+                ',"facts":' + (Join-DcJsonObject $facts) +
+                ',"lines":' + (ConvertTo-DcJsonArray ($State.Lines.ToArray())) + '}'   # progress log of this job (names and times only)
         $State.Result = $json
         return $json
     } catch {

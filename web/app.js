@@ -167,6 +167,7 @@ function buildData(facts){
 function collectData(parts){
   return Promise.all([post('/collect',parts?{parts:parts}:{}),LV.coreP||(LV.coreP=loadCore()),DC.ready]).then(function(r){
     DC.facts=r[0].facts||{};DC.errors=r[0].errors||{};
+    if(!parts)DC.lines=r[0].lines||[];   // 結果画面の「詳しいログ」は全体のチェックの分を残す
     var data=buildData(DC.facts);
     window.HOMECHECK_DATA=data;
     return data;
@@ -385,7 +386,7 @@ function recheck(msg,parts){
   showStatus(el('div','st','⏳ '+(msg||'もう一度チェックしています…（アプリ・ブラウザ・OS。機器とLANは起動時のまま）')));
   setBusy(true);
   return collectData(parts&&parts.length?parts:undefined).then(function(data){
-    render(data.items);bgNote();wgStart();
+    render(data.items);bgNote();wgStart();keepLog();
     showStatus(el('div','st','✅ 再チェックしました（'+new Date().toLocaleTimeString()+'）'));
   }).catch(function(e){
     showStatus(el('div','st','⚠️ 再チェックできませんでした：'+e.message));
@@ -846,6 +847,11 @@ function start(){
   });
 }
 $('go').addEventListener('click',start);
+$('dlogkeep').querySelector('.cp').addEventListener('click',function(){
+  var b=this,txt=$('dlogkeep').querySelector('.dl').textContent;
+  navigator.clipboard.writeText(txt).then(function(){b.textContent='コピーしました';},function(){b.textContent='コピーできませんでした';})
+    .then(function(){setTimeout(function(){b.textContent='ログをコピー';},2000);});
+});
 $('again').addEventListener('click',function(){
   if(API){$('start').hidden=true;$('loading').hidden=true;$('result').hidden=false;recheck();}else start();
 });
@@ -859,6 +865,44 @@ function showResult(data,first){
   if(first)window.scrollTo(0,0);
   bgNote();
 }
+/* ---- 詳しいログ：/progress の lines（名前と時間だけ）を読める文にする ---- */
+var SEC_PART={reg:'レジストリ',hosts:'hosts ファイル',extensions:'ブラウザの拡張機能',profiles:'ブラウザのプロファイル',certs:'ルート証明書',av:'ウイルス対策',fw:'ファイアウォール',hotfix:'更新プログラム',wupause:'更新の一時停止',bitlocker:'BitLocker・TPM',laptop:'ノート PC か',secureboot:'セキュアブート',dg:'Device Guard',smb:'SMBv1',shares:'共有フォルダ',extPorts:'外から接続できるポート',fw445:'ファイル共有のポート',dns:'DNS サーバー',winhttp:'WinHTTP のプロキシ',accounts:'アカウント',wifi:'Wi-Fi',autostart:'自動起動'};
+function secs(ms){return (Math.round(ms/100)/10)+'秒';}
+function logText(lines){
+  var out=[];
+  (lines||[]).forEach(function(l){
+    var m=String(l.msg||''),t=('    '+(l.t||0)).slice(-4)+'秒  ',s;
+    var p=m.split('|');
+    if(p[0]==='sec'&&p.length>=3){
+      var part=SEC_PART[p[1]]||p[1],ms=+p[p.length-1]||0;
+      if(p.length===3||(p.length===4&&/^(done|failed|timeout)$/.test(p[2]))){
+        var st=p[2];
+        s=st==='start'?'  ▶ '+part:st==='done'?'  ✅ '+part+'（'+secs(ms)+'）'+(ms>=10000?'  ← 遅い':''):st==='timeout'?'  ⏱ '+part+'：時間切れ（'+secs(ms)+'）':'  ⚠️ '+part+'：調べられませんでした（'+secs(ms)+'）';
+      }else{
+        var call=p[2],st2=p[3];
+        s=st2==='wait'?'      … '+call+' を待っています':st2==='done'?'      ✓ '+call+'（'+secs(ms)+'）'+(ms>=10000?'  ← 遅い':''):st2==='timeout'?'      ⏱ '+call+'：時間切れ（'+secs(ms)+'）':'      ⚠️ '+call+'：エラー（'+secs(ms)+'）';
+      }
+    }else if(m==='collect:start')s='チェックを始めました';
+    else if(m==='collect:done')s='チェックが終わりました';
+    else{
+      var q=m.split(':'),nm=PART_NAME[q[0]]||q[0];
+      if(q[0].charAt(0)==='_')return;
+      s=q[1]==='running'?'▶ '+nm:q[1]==='done'?'✅ '+nm+' 終わり':q[1]==='failed'?'❌ '+nm+' 失敗':m;
+    }
+    out.push(t+s);
+  });
+  return out.join('\n');
+}
+function showLog(id,lines){
+  var d=$(id);if(!d)return;
+  var box=d.querySelector('.dl'),txt=logText(lines);
+  if(box.textContent===txt)return;
+  var end=box.scrollTop+box.clientHeight>=box.scrollHeight-8;
+  box.textContent=txt;
+  if(end)box.scrollTop=box.scrollHeight;
+  d.hidden=!txt;
+}
+function keepLog(){showLog('dlogkeep',DC.lines);}
 function watchProgress(){
   $('start').hidden=true;$('result').hidden=true;$('loading').hidden=false;
   var stepEl=$('step'),box=$('plog'),rows={},finished=false,t0=Date.now();
@@ -897,6 +941,7 @@ function watchProgress(){
         setRow(k,PART_NAME[k]||k,q.state==='done'?'done':(q.state==='failed'?'failed':(q.state==='running'?'running':'wait')),q.state==='done'&&q.ms>=1000?(Math.round(q.ms/100)/10)+'秒':'');
       });
       pubRows();
+      showLog('dlogrun',p.lines);
     }).catch(function(){}).then(function(){if(!finished)setTimeout(tick,400);});
   })();
   // 公開データ（期限の表など）と JVN を先に頼んでおく。JVN は待たない
@@ -907,6 +952,7 @@ function watchProgress(){
     finished=true;t1=Date.now()-t0;
     DC.firstRenderMs=t1;
     showResult(data,true);
+    keepLog();
     wgStart();ouiRefill();
   }).catch(function(e){finished=true;stepEl.textContent='⚠️ 調べられませんでした：'+e.message;});
 }

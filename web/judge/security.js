@@ -102,6 +102,13 @@ export function buildSecurity(sec, item, book, ctx) {
     if (!T(av)) return add('av', G1, 'ウイルス対策', '', 'unknown', '調べられませんでした。' + NOADM);
     const d = av.defender, prods = L(av.products);
     const others = prods.filter((p) => T(p.name) && !pyLower(p.name).includes('defender') && T(p.on));
+    // Defender の問い合わせが失敗・時間切れのときは「オフ」と決めつけない（Windows セキュリティの情報で分かる分だけ言う）
+    if (!T(d) && T(av.defenderErr) && !others.length) {
+      const def = prods.find((p) => T(p.name) && pyLower(p.name).includes('defender'));
+      if (def && T(def.on)) return add('av', G1, 'ウイルス対策', 'Microsoft Defender', 'ok', 'リアルタイム保護はオン（Windows セキュリティの情報。定義ファイルの日付は取れませんでした）。');
+      if (!def) return add('av', G1, 'ウイルス対策', '', 'unknown', '調べられませんでした。' + NOADM);
+      // Windows セキュリティが Defender をオフと言っている：問い合わせの失敗はサービス停止のことが多いので、下の「オフ」に進む
+    }
     let nm, ok;
     if (T(d) && T(d.realtime)) { nm = 'Microsoft Defender'; ok = true; }
     else if (others.length) { nm = others[0].name; ok = true; }
@@ -430,7 +437,8 @@ export function buildSecurity(sec, item, book, ctx) {
   function autostart() {
     const a = nn(sec.autostart);
     if (a === null) return add('autostart', G3, '自動起動の設定', '', 'unknown', '調べられませんでした。');
-    const bad = a.filter((e) => T(e.risky) && ![null, 'Valid'].includes(nn(e.sig)));
+    // 署名が無い・壊れている・信頼されないものだけ（スクリプトなど確かめられない物は言わない）
+    const bad = a.filter((e) => T(e.risky) && ['NotSigned', 'HashMismatch', 'NotTrusted'].includes(nn(e.sig)));
     const kids = a.map((e) => ({ name: e.name, value: e.file, status: bad.includes(e) ? 'warn' : 'unknown', note: e.src + (bad.includes(e) ? ' ／ 署名なし。Temp・Downloads などにあります' : '') }));
     if (bad.length) {
       add('autostart-risk', G3, '署名のない自動起動', `${bad.length}件`, 'warn',
