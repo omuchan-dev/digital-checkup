@@ -42,8 +42,8 @@ function New-DcState {
 # progress line: msg is a short ASCII code; the page maps it to Japanese text
 function Add-DcLine {
     param($State, [string]$Msg)
-    $t = [int]((Get-DcNow) - $State.JobStart)
-    [void]$State.Lines.Add(@{ t = $t; msg = $Msg })
+    $d = (Get-DcNow) - $State.JobStart
+    [void]$State.Lines.Add(@{ t = [int]$d; ms = [int]($d * 1000); msg = $Msg })
 }
 
 # server-side diagnostic (no user data; exception messages only). Kept in memory.

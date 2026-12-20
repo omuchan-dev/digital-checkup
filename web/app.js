@@ -868,10 +868,12 @@ function showResult(data,first){
 /* ---- 詳しいログ：/progress の lines（名前と時間だけ）を読める文にする ---- */
 var SEC_PART={reg:'レジストリ',hosts:'hosts ファイル',extensions:'ブラウザの拡張機能',profiles:'ブラウザのプロファイル',certs:'ルート証明書',av:'ウイルス対策',fw:'ファイアウォール',hotfix:'更新プログラム',wupause:'更新の一時停止',bitlocker:'BitLocker・TPM',laptop:'ノート PC か',secureboot:'セキュアブート',dg:'Device Guard',smb:'SMBv1',shares:'共有フォルダ',extPorts:'外から接続できるポート',fw445:'ファイル共有のポート',dns:'DNS サーバー',winhttp:'WinHTTP のプロキシ',accounts:'アカウント',wifi:'Wi-Fi',autostart:'自動起動'};
 function secs(ms){return (Math.round(ms/100)/10)+'秒';}
+// ログの時刻：チェック開始からの 分:秒.100分の1秒（例 01:05.37）
+function clock(ms){ms=Math.max(0,+ms||0);var cs=Math.floor(ms/10),m=Math.floor(cs/6000),s=Math.floor(cs/100)%60,c=cs%100;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s+'.'+(c<10?'0':'')+c;}
 function logText(lines){
   var out=[];
   (lines||[]).forEach(function(l){
-    var m=String(l.msg||''),t=('    '+(l.t||0)).slice(-4)+'秒  ',s;
+    var m=String(l.msg||''),t=clock(l.ms!=null?l.ms:(l.t||0)*1000)+'  ',s;
     var p=m.split('|');
     if(p[0]==='sec'&&p.length>=3){
       var part=SEC_PART[p[1]]||p[1],ms=+p[p.length-1]||0;
