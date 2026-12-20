@@ -180,6 +180,7 @@ try {
     try { $listener.Stop(); $listener.Close() } catch { }
     try { [void]$prefetch.BeginStop($null, $null) } catch { }
     try { $httpPool.Close() } catch { }
-    try { $State.CollectorPool.Close() } catch { }
+    # Close() waits for running pipelines; after a timeout one of them may never return
+    if ([int]$State.Abandoned -gt 0) { try { [void]$State.CollectorPool.BeginClose($null, $null) } catch { } } else { try { $State.CollectorPool.Close() } catch { } }
     Write-Host 'Stopped. Nothing was saved. You can close this window.'
 }

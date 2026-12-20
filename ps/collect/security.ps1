@@ -105,9 +105,32 @@ function Start-Bg([string]$code) {
     [void]$ps.AddScript('$ErrorActionPreference = "Stop"; ' + $code)
     return [pscustomobject]@{ PS = $ps; Async = $ps.BeginInvoke() }
 }
-function Wait-Bg($h) {
-    try { return , @($h.PS.EndInvoke($h.Async)) } finally { $h.PS.Dispose() }
+# A WMI / Defender / SMB call can hang forever on some PCs (broken WMI repository, a third-party
+# antivirus, ...). Every such call runs in its own runspace and is waited for at most $capMs, and all
+# waits share one budget so the whole collector ends well inside the server's 180 s limit.
+# On timeout the runspace is abandoned with BeginStop (Stop/Dispose would block on the hung call).
+$BgBudgetMs = 120000
+function Wait-Bg($h, [int]$capMs = 30000) {
+    $left = $script:BgBudgetMs - [int]$script:swAll.ElapsedMilliseconds
+    $ms = [Math]::Max(1000, [Math]::Min($capMs, $left))
+    if (-not $h.Async.AsyncWaitHandle.WaitOne($ms)) {
+        try { [void]$h.PS.BeginStop($null, $null) } catch { }
+        throw 'timeout'
+    }
+    try { return , @($h.PS.EndInvoke($h.Async)) }
+    catch {
+        # EndInvoke wraps the cmdlet's error twice; keep the cmdlet's own message
+        $e = $_.Exception
+        while ($e -is [System.Management.Automation.MethodInvocationException] -and $e.InnerException) { $e = $e.InnerException }
+        if ($e -is [System.Management.Automation.ActionPreferenceStopException] -and $e.ErrorRecord -and $e.ErrorRecord.Exception) { $e = $e.ErrorRecord.Exception }
+        throw $e
+    }
+    finally { $h.PS.Dispose() }
 }
+# Emits the results one by one, like calling the cmdlet directly. The type data that turns raw CIM
+# values into names (Enabled -> 'True', NetworkCategory -> 'Private', ...) lives only in the runspace
+# that loaded the module, so such properties are converted inside $code, not by the caller.
+function Invoke-Bg([string]$code, [int]$capMs = 30000) { $a = Wait-Bg (Start-Bg $code) $capMs; foreach ($x in $a) { $x } }
 $bgBl = Start-Bg '$b = Get-BitLockerVolume -MountPoint $env:SystemDrive; @([string]$b.VolumeStatus, [string]$b.ProtectionStatus)'
 $bgTpm = Start-Bg 'Get-CimInstance -Namespace root\cimv2\Security\MicrosoftTpm -ClassName Win32_Tpm | Select-Object -First 1 | ForEach-Object { [string]$_.SpecVersion }'
 $bgHot = Start-Bg '$h = Get-HotFix | Where-Object { $_.InstalledOn } | Sort-Object InstalledOn -Descending | Select-Object -First 1; if ($h) { ([datetime]$h.InstalledOn).ToString("yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture) } else { "" }'
@@ -365,7 +388,7 @@ Run-Part 'certs' {
 Run-Part 'av' {
     $r = [ordered]@{}
     try {
-        $m = Get-MpComputerStatus
+        $m = @(Invoke-Bg 'Get-MpComputerStatus')[0]
         $r.defender = [ordered]@{
             serviceEnabled = [bool]$m.AMServiceEnabled; antivirusEnabled = [bool]$m.AntivirusEnabled
             realtime = [bool]$m.RealTimeProtectionEnabled; sigUpdated = (D $m.AntivirusSignatureLastUpdated)
@@ -373,7 +396,7 @@ Run-Part 'av' {
         }
     } catch { $r.defenderErr = ($_.Exception.Message -replace '\s+', ' ') }
     try {
-        $r.products = @(Get-CimInstance -Namespace root\SecurityCenter2 -ClassName AntivirusProduct | ForEach-Object {
+        $r.products = @(Invoke-Bg 'Get-CimInstance -Namespace root\SecurityCenter2 -ClassName AntivirusProduct' | ForEach-Object {
             $st = [int]$_.productState
             [ordered]@{ name = $_.displayName; on = ((($st -shr 12) -band 0xF) -eq 1); upToDate = ((($st -shr 4) -band 0xF) -eq 0) }
         })
@@ -381,9 +404,10 @@ Run-Part 'av' {
     $r
 }
 $fwProfiles = $null
+$FwCode = 'Get-NetFirewallProfile | ForEach-Object { [pscustomobject]@{ Name = [string]$_.Name; On = ([string]$_.Enabled -eq ''True''); Off = (-not $_.Enabled) } }'
 Run-Part 'fw' {
-    $script:fwProfiles = @(Get-NetFirewallProfile)
-    , @($script:fwProfiles | ForEach-Object { [ordered]@{ name = [string]$_.Name; on = ([string]$_.Enabled -eq 'True') } })
+    $script:fwProfiles = @(Invoke-Bg $FwCode)
+    , @($script:fwProfiles | ForEach-Object { [ordered]@{ name = $_.Name; on = $_.On } })
 }
 Run-Part 'hotfix' {
     $v = Wait-Bg $bgHot
@@ -401,14 +425,14 @@ Run-Part 'bitlocker' {
         $r.status = [string]$b[0]; $r.protection = [string]$b[1]
     } catch { $r.err = ($_.Exception.Message -replace '\s+', ' ') }
     try { $r.edition = [string](Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').EditionID } catch { }
-    if ($isAdmin) { try { $t = Get-Tpm; $r.tpmPresent = [bool]$t.TpmPresent; $r.tpmReady = [bool]$t.TpmReady } catch { } }
+    if ($isAdmin) { try { $t = @(Invoke-Bg '$t = Get-Tpm; [pscustomobject]@{ P = [bool]$t.TpmPresent; R = [bool]$t.TpmReady }')[0]; $r.tpmPresent = $t.P; $r.tpmReady = $t.R } catch { } }
     try {
         $w = Wait-Bg $bgTpm
         if ($w.Count -and $w[0]) { $r.tpmVer = ([string]$w[0] -split ',')[0].Trim() }
     } catch { }
     if (-not $r.Contains('tpmPresent')) {
         try {
-            $d = @(Get-PnpDevice -Class SecurityDevices -ErrorAction Stop | Where-Object { $_.InstanceId -match 'MSFT0101|PNP0C31' })
+            $d = @(Invoke-Bg 'Get-PnpDevice -Class SecurityDevices | Where-Object { $_.InstanceId -match ''MSFT0101|PNP0C31'' } | ForEach-Object { [pscustomobject]@{ Status = [string]$_.Status; FriendlyName = [string]$_.FriendlyName } }')
             $r.tpmPresent = [bool]$d; $r.tpmReady = [bool]($d | Where-Object { $_.Status -eq 'OK' })
             $m = [regex]::Match(($d | Select-Object -First 1).FriendlyName, '(\d\.\d)'); if ($m.Success) { $r.tpmVer = $m.Groups[1].Value }
         } catch { }
@@ -417,27 +441,30 @@ Run-Part 'bitlocker' {
     $r
 }
 Run-Part 'laptop' {
-    $c = @((Get-CimInstance Win32_SystemEnclosure).ChassisTypes)
-    [ordered]@{ chassis = $c; battery = [bool](Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue) }
+    $c = @((Invoke-Bg 'Get-CimInstance Win32_SystemEnclosure' | Select-Object -First 1).ChassisTypes)
+    $bat = $false
+    try { $bat = [bool]@(Invoke-Bg 'Get-CimInstance Win32_Battery').Count } catch { }
+    [ordered]@{ chassis = $c; battery = $bat }
 }
 Run-Part 'secureboot' { try { [ordered]@{ on = [bool](Confirm-SecureBootUEFI) } } catch { [ordered]@{ err = ($_.Exception.Message -replace '\s+', ' ') } } }
 Run-Part 'dg' {
-    $d = Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard
+    $d = @(Invoke-Bg 'Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard')[0]
     [ordered]@{ running = @($d.SecurityServicesRunning); configured = @($d.SecurityServicesConfigured) }
 }
 Run-Part 'smb' {
     $r = [ordered]@{}
-    try { $r.smb1 = [bool](Get-SmbServerConfiguration).EnableSMB1Protocol } catch { $r.smb1Err = ($_.Exception.Message -replace '\s+', ' ') }
+    try { $r.smb1 = [bool]@(Invoke-Bg '[bool](Get-SmbServerConfiguration).EnableSMB1Protocol')[0] } catch { $r.smb1Err = ($_.Exception.Message -replace '\s+', ' ') }
     $r
 }
 Run-Part 'shares' {
-    $out = @()
-    foreach ($s in @(Get-SmbShare | Where-Object { $_.Name -notmatch '\$$' -and -not $_.Special })) {
-        $acc = @()
-        try { $acc = @(Get-SmbShareAccess -Name $s.Name | ForEach-Object { [ordered]@{ who = [string]$_.AccountName; right = [string]$_.AccessRight; type = [string]$_.AccessControlType } }) } catch { }
-        $out += [ordered]@{ name = [string]$s.Name; acl = $acc }
-    }
-    , @($out)
+    $all = @(Invoke-Bg @'
+foreach ($s in @(Get-SmbShare | Where-Object { $_.Name -notmatch '\$$' -and -not $_.Special })) {
+    $acc = @()
+    try { $acc = @(Get-SmbShareAccess -Name $s.Name | ForEach-Object { [ordered]@{ who = [string]$_.AccountName; right = [string]$_.AccessRight; type = [string]$_.AccessControlType } }) } catch { }
+    [ordered]@{ name = [string]$s.Name; acl = $acc }
+}
+'@)
+    , @($all)
 }
 
 # ---- listening ports: only external yes/no is kept (no addresses) ----
@@ -455,7 +482,7 @@ Run-Part 'extPorts' {
     $pm = @{}
     Get-Process | ForEach-Object { $pm[[int]$_.Id] = $_.ProcessName }
     $seenP = @{}
-    foreach ($c in @(Get-NetTCPConnection -State Listen)) {
+    foreach ($c in @(Invoke-Bg 'Get-NetTCPConnection -State Listen | ForEach-Object { [pscustomobject]@{ LocalAddress = [string]$_.LocalAddress; LocalPort = [int]$_.LocalPort; OwningProcess = [int]$_.OwningProcess } }')) {
         if (Test-IpLoopbackOrTailscale ([string]$c.LocalAddress)) { continue }
         $proc = [string]$pm[[int]$c.OwningProcess]
         $seenP[[string]::Format('{0:D6}|{1}', [int]$c.LocalPort, $proc)] = @([int]$c.LocalPort, $proc)
@@ -482,11 +509,11 @@ Run-Part 'fw445' {
         }
     }
     $fp = $script:fwProfiles
-    if ($null -eq $fp) { $fp = @(Get-NetFirewallProfile) }
+    if ($null -eq $fp) { $fp = @(Invoke-Bg $FwCode) }
     [ordered]@{
         rules = @($rules)
-        nets  = @(Get-NetConnectionProfile | ForEach-Object { [string]$_.NetworkCategory })
-        fwoff = @($fp | Where-Object { -not $_.Enabled } | ForEach-Object { [string]$_.Name })
+        nets  = @(Invoke-Bg 'Get-NetConnectionProfile | ForEach-Object { [string]$_.NetworkCategory }')
+        fwoff = @($fp | Where-Object { $_.Off } | ForEach-Object { [string]$_.Name })
     }
 }
 
@@ -540,9 +567,9 @@ Run-Part 'winhttp' {
 }
 Run-Part 'accounts' {
     $r = [ordered]@{}
-    try { $r.guest = [bool](Get-LocalUser -Name Guest).Enabled } catch { $r.guestErr = 1 }
-    try { $r.noPass = @(Get-LocalUser | Where-Object { $_.Enabled -and -not $_.PasswordRequired -and $_.Name -ne 'Guest' } | ForEach-Object { [string]$_.Name }) } catch { $r.noPassErr = 1 }
-    try { $r.admins = @(Get-LocalGroupMember -SID 'S-1-5-32-544' -ErrorAction SilentlyContinue).Count } catch { $r.adminsErr = 1 }
+    try { $r.guest = [bool]@(Invoke-Bg 'Get-LocalUser -Name Guest')[0].Enabled } catch { $r.guestErr = 1 }
+    try { $r.noPass = @(Invoke-Bg 'Get-LocalUser' | Where-Object { $_.Enabled -and -not $_.PasswordRequired -and $_.Name -ne 'Guest' } | ForEach-Object { [string]$_.Name }) } catch { $r.noPassErr = 1 }
+    try { $r.admins = @(Invoke-Bg "Get-LocalGroupMember -SID 'S-1-5-32-544' -ErrorAction SilentlyContinue").Count } catch { $r.adminsErr = 1 }
     $r
 }
 
@@ -573,6 +600,7 @@ Run-Part 'wifi' {
     }
     $saved = @()
     foreach ($n in $names) {
+        if ($script:swAll.ElapsedMilliseconds -gt $script:BgBudgetMs) { $script:errs['wifiProfiles'] = 'timeout'; break }   # netsh waits up to 20 s per call
         $p = Get-NetshText @('wlan', 'show', 'profile', ('name=' + $n))   # no key=clear: the key is never read
         $auth = ''; $ciph = ''
         $m = [regex]::Match($p, $pAuth); if ($m.Success) { $auth = $m.Groups[1].Value }
@@ -639,7 +667,7 @@ Run-Part 'autostart' {
     } catch { $script:errs['startup'] = (Get-Short $_.Exception.Message) }
     # scheduled tasks (non-Microsoft, enabled)
     try {
-        foreach ($t in @(Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\Microsoft\*' -and $_.State -ne 'Disabled' })) {
+        foreach ($t in @(Invoke-Bg 'Get-ScheduledTask | Where-Object { $_.TaskPath -notlike ''\Microsoft\*'' -and [string]$_.State -ne ''Disabled'' } | ForEach-Object { [pscustomobject]@{ TaskName = [string]$_.TaskName; Actions = @($_.Actions | ForEach-Object { [pscustomobject]@{ Execute = [string]$_.Execute; Arguments = [string]$_.Arguments } }) } }')) {
             $a = @($t.Actions | Where-Object { $_.Execute } | Select-Object -First 1)
             if ($a.Count) { $entries += @{ name = [string]$t.TaskName; cmd = ([string]$a[0].Execute + ' ' + [string]$a[0].Arguments).Trim(); src = $script:lblTask } }
         }

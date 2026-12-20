@@ -193,6 +193,12 @@ function bgNote(){
   }else if(LV.jvnState==='fail'){
     box.appendChild(el('div',null,'⚠️ 脆弱性情報（JVN）を取り込めませんでした。通信を確かめて、もう一度チェックしてください。今の結果には含まれていません。'));
   }
+  // 部品ごと失敗した（時間切れなど）ものは、結果から黙って抜けないように知らせる
+  var ers=DC.errors||{};
+  Object.keys(ers).forEach(function(k){
+    if(!PART_NAME[k]||(DC.facts&&DC.facts[k]))return;
+    box.appendChild(el('div',null,'⚠️ '+PART_NAME[k]+'を調べられませんでした'+(ers[k]==='timeout'?'（時間切れ）':'')+'。もう一度チェックしてください。今の結果には含まれていません。'));
+  });
   var w=LV.wg;
   if(w.state==='run'&&w.total>0){
     var d2=el('div');d2.appendChild(el('span','sp'));
