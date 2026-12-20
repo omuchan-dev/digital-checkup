@@ -866,7 +866,9 @@ function showResult(data,first){
   bgNote();
 }
 /* ---- 詳しいログ：/progress の lines（名前と時間だけ）を読める文にする ---- */
-var SEC_PART={reg:'レジストリ',hosts:'hosts ファイル',extensions:'ブラウザの拡張機能',profiles:'ブラウザのプロファイル',certs:'ルート証明書',av:'ウイルス対策',fw:'ファイアウォール',hotfix:'更新プログラム',wupause:'更新の一時停止',bitlocker:'BitLocker・TPM',laptop:'ノート PC か',secureboot:'セキュアブート',dg:'Device Guard',smb:'SMBv1',shares:'共有フォルダ',extPorts:'外から接続できるポート',fw445:'ファイル共有のポート',dns:'DNS サーバー',winhttp:'WinHTTP のプロキシ',accounts:'アカウント',wifi:'Wi-Fi',autostart:'自動起動'};
+var SEC_PART={reg:'レジストリ',hosts:'hosts ファイル',extensions:'ブラウザの拡張機能',profiles:'ブラウザのプロファイル',certs:'ルート証明書',av:'ウイルス対策',fw:'ファイアウォール',hotfix:'更新プログラム',wupause:'更新の一時停止',bitlocker:'BitLocker・TPM',laptop:'PC の種類',secureboot:'セキュアブート',dg:'Device Guard',smb:'SMBv1',shares:'共有フォルダ',extPorts:'外から接続できるポート',fw445:'ファイル共有のポート',dns:'DNS サーバー',winhttp:'WinHTTP のプロキシ',accounts:'アカウント',wifi:'Wi-Fi',autostart:'自動起動'};
+// 「〇〇 終わり」だと設定やアップデートを実行したように読めるので、ログでは「〇〇の調査」と書く
+function chosa(n){return n+(/[A-Za-z0-9]$/.test(n)?' の調査':'の調査');}
 function secs(ms){return (Math.round(ms/100)/10)+'秒';}
 // ログの時刻：チェック開始からの 分:秒.100分の1秒（例 01:05.37）
 function clock(ms){ms=Math.max(0,+ms||0);var cs=Math.floor(ms/10),m=Math.floor(cs/6000),s=Math.floor(cs/100)%60,c=cs%100;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s+'.'+(c<10?'0':'')+c;}
@@ -876,7 +878,7 @@ function logText(lines){
     var m=String(l.msg||''),t=clock(l.ms!=null?l.ms:(l.t||0)*1000)+'  ',s;
     var p=m.split('|');
     if(p[0]==='sec'&&p.length>=3){
-      var part=SEC_PART[p[1]]||p[1],ms=+p[p.length-1]||0;
+      var part=chosa(SEC_PART[p[1]]||p[1]),ms=+p[p.length-1]||0;
       if(p.length===3||(p.length===4&&/^(done|failed|timeout)$/.test(p[2]))){
         var st=p[2];
         s=st==='start'?'  ▶ '+part:st==='done'?'  ✅ '+part+'（'+secs(ms)+'）'+(ms>=10000?'  ← 遅い':''):st==='timeout'?'  ⏱ '+part+'：時間切れ（'+secs(ms)+'）':'  ⚠️ '+part+'：調べられませんでした（'+secs(ms)+'）';
@@ -887,7 +889,7 @@ function logText(lines){
     }else if(m==='collect:start')s='チェックを始めました';
     else if(m==='collect:done')s='チェックが終わりました';
     else{
-      var q=m.split(':'),nm=PART_NAME[q[0]]||q[0];
+      var q=m.split(':'),nm=chosa(q[0]==='security'?'セキュリティ設定':(PART_NAME[q[0]]||q[0]));
       if(q[0].charAt(0)==='_')return;
       s=q[1]==='running'?'▶ '+nm:q[1]==='done'?'✅ '+nm+' 終わり':q[1]==='failed'?'❌ '+nm+' 失敗':m;
     }
