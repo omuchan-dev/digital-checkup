@@ -35,6 +35,9 @@ function firstGroup(m) {
 
 const DOT3 = pyRe('\\d+\\.\\d+\\.\\d+');
 const DOT0 = /\.0$/u;
+// Office 本体（買って入れる物）の表示名。部品（校正ツール・Interop など）は含めない。本体のサポートが切れたら、更新でなく切り替えの案内にする
+const OFFICE_SUITE = /^Microsoft Office (LTSC )?(Home|Personal|Professional|Standard)\b/iu;
+const OFFICE_HOW = 'サポートが終わった Office には更新が出ません。新しい Office か Microsoft 365 への切り替えを検討してください。文書を見る・少し直すだけなら、無料の Web 版 Office でも足ります。';
 
 /** 期限の表（rules）に当たるアプリを (製品, cycle) ごとに1行にまとめる。戻り [items, consumed(Set<soft の要素>)] */
 export function softwareItems(soft, rules, env) {
@@ -89,6 +92,7 @@ export function softwareItems(soft, rules, env) {
     for (const m of gr.members) consumed.add(m);
     const [st, note, eol] = judgeEol(row.eol, today);
     const it = item(`soft-${prod}-${cyc}`, 'アプリ', label, shownV, st, note, eol, RUNTIME_PRODS.has(prod) ? '' : HOWTO[st]);
+    if (prod === 'office' && st === 'bad' && gr.members.some((m) => OFFICE_SUITE.test(m.name || ''))) it.howto = OFFICE_HOW;
     it.children = kids; it.sw = true;
     items.push(it);
   }
